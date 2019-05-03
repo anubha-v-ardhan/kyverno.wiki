@@ -1,4 +1,0 @@
-Before contributing your code, please read our workflow.
-
-* "Development workflow":wiki/Workflow
-* "Specifications":wiki/Specifications
