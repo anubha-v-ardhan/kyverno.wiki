@@ -15,7 +15,7 @@ If resource violates the policy, the Event resource will be created on cluster a
 
 You can read how to create event and broadcast it somewhere in [this article](https://kubernetes.io/blog/2018/01/reporting-errors-using-kubernetes-events/).
 
-Also see [this comment](https://github.com/nirmata/kube-policy/issues/14#issuecomment-484891534) that demonstrates example of creating event and broadcasting it to target resource body.
+Also [this comment](https://github.com/nirmata/kube-policy/issues/14#issuecomment-484891534) demonstrates example of creating event and broadcasting it to target resource body.
 
 Next sequence diagram demonstrates Policy Violation Monitor work:
 
