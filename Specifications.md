@@ -4,4 +4,8 @@
         * Patch
     * Validation
     * Generation
+* Policy Controller
+* Admission Webhooks
+    * Mutating Webhook
+    * Validating Webhook
 * [Policy Violation](https://github.com/nirmata/kube-policy/wiki/Policy-Violation)
