@@ -12,6 +12,9 @@ Monitor will analyze information about target resource from policy and then it w
 
 After resource list getting is done, we can iterate through this list and check policy violation for each one.
 If resource violates the policy, the Event resource will be created on cluster and written to this resource Events. Logs of the policy will be appended with violation details.
+Events are created using [this article](https://kubernetes.io/blog/2018/01/reporting-errors-using-kubernetes-events/).
+Also see [this comment](https://github.com/nirmata/kube-policy/issues/14#issuecomment-484891534) that demonstrates example of creating event and broadcasting it to target resource body.
+
 Next sequence diagram demonstrates Policy Violation Monitor work:
 
 
