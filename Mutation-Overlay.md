@@ -1,5 +1,5 @@
 ### About
-In kuztomize there is a feature called overlay - its is a variant of the environment: overlay adds new details to the base, so the base can be used as a template for new environment described in overlay. For us the base is the resource which is going to be created, and the overlay - is the variant for this resource with added details. Actually, our overlay is more like a patch in kustomize, but we call the current feature 'overlay' because the patches are basic feature of MutationPolicy and act more pointedly than the overlays.
+In kuztomize there is a feature called overlay - it is a variant of the environment: overlay adds new details to the base, so the base can be used as a template for new environment described in overlay. For us the base is the resource which is going to be created, and the overlay - is the variant for this resource with added details. Actually, our overlay is more like a patch in kustomize, but we call the current feature 'overlay' because the patches are basic feature of MutationPolicy and act more pointedly than the overlays.
 
 Overlay changes the raw base YAML, it doesn't take into account what Kind of resource is described in base. The mechanism of such patching shouldn't use any optimizations or workarounds for specific cases - all responsibility for building the right overlay rests with the administrator who applies the policies.
 
@@ -95,7 +95,7 @@ subsets:
     protocol: TCP
 ```
 #### Working with lists
-The application of an overlay to the list without additional settings is pretty straightforward: the new items will be added to the list expect of those that totally equal to existent items. The next example shows what will happen if you use overlay with lists on the definition with the same list:
+The application of an overlay to the list without additional settings is pretty straightforward: the new items will be added to the list exсept of those that totally equal to existent items. The next example shows what will happen if you use overlay with lists on the definition with the same list:
 
 ##### Base
 ```yaml
