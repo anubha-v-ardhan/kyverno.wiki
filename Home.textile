@@ -4,11 +4,9 @@ TODO: make text below links
 
 About:
 kube-policy overview
-FAQ
-Comparison to other apps
 Building and running
+Contributing
 
-Advice:
+Wiki:
 Reading this wiki
 Editing wiki pages
-Contributing
