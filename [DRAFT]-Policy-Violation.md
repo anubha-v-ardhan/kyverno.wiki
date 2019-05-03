@@ -1,0 +1,14 @@
+### Policy Violation
+The scenario when violation occures:
+1. There is some resource on the cluster
+2. New policy is created and it has validation block
+3. Violation Monitor gets from cluster a set of resources matching policy rule.
+4. If resource does not pass validation, new event is created inside resource body and log added to policy.
+
+### Policy Violation Monitor
+Policy Controller has a callback-functions that is subscribed for Policy resource creation/update/deletion. When policy is created, creation callback is called. If the policy has validation block, we will run Policy Violation Monitor inside this callback.
+Monitor will analyze information about target resource from policy and then it will build a filter for  kubeClient instance to get resource list. The best way is to use kubeClient.RESTClient to get resource using filter.
+After resource list getting is done, we can iterate through this list and check policy violation for each one.
+If resource violates the policy, the Event resource will be created on cluster and written to this resource Events. Logs of the policy will be appended with violation details.
+Next sequence diagram demonstrates Policy Violation Monitor work:
+![img](https://github.com/nirmata/kube-policy/blob/NK-67_Validation_Patterns_Implementation/doc/PolicyViolationMonitor.png?raw=true)
