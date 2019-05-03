@@ -1,6 +1,6 @@
 We work using [bitbucket gitflow](https://www.atlassian.com/git/tutorials/comparing-workflows): the work is performed in separate branches that merge into the develop branch, and the current stable version of the product is in the master branch. Working with the repository looks like this:
 
-1. Create an issue, add specification and architecture, discuss with teammates
+1. Dev-manager creates and assigns the issue to the developer. Developer discuses solution with teammates, adds specification and architecture. After approve go to the next step.
 
 2. From the develop branch create your own branch named as the issue with its number. For example, the branch for the [issue #14](https://github.com/nirmata/kube-policy/issues/14) should have a name *14-Events_support*.
 
@@ -13,6 +13,8 @@ We work using [bitbucket gitflow](https://www.atlassian.com/git/tutorials/compar
 * Should be confirmed by an actual Development Manager of the project.
 
 5. Before creating a new version of the product, the develop branch is merged to the master. The master should not have direct commits from branches other than develop.
+
+6. After pull request is merged to the develop branch, delete working branch.
 
 Before starting a task, we need to think it over well and create the only right solution that will allow us to achieve the goal without compromising the existing functionality. The process of preparing for the task is divided into stages:
 1. **Strict specifications**.
