@@ -23,6 +23,7 @@ Next sequence diagram demonstrates Policy Violation Monitor work:
 ![img](https://github.com/nirmata/kube-policy/blob/NK-67_Validation_Patterns_Implementation/doc/PolicyViolationMonitor.png?raw=true)
 
 Diagram is written using [QSDE](http://sdedit.sourceforge.net/)
+
 Source:
 ```
 main:kube-policy
