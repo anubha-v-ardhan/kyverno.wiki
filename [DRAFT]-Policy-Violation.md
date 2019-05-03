@@ -25,37 +25,39 @@ Next sequence diagram demonstrates Policy Violation Monitor work:
 Diagram is written using [QSDE](http://sdedit.sourceforge.net/)
 
 Source:
-```
-main:kube-policy
+```cpp
+controller:ValidatingPolicyController
 /resourceMonitor:ResourceMonitor
 /kubeClient:Clientset
 /resourceInformer:SharedInformerFactory
-controller:PolicyController
 kubernetes:go-client
-informers:go-client
- 
-main:resourceMonitor=resourceMonitor.new(cfg, resync, controller)
+record:go-client
+/recorder:record.EventRecorder[x]
+  
+controller:resourceMonitor=resourceMonitor.new(cfg, resync, controller)
 resourceMonitor:kubeClient=kubernetes.NewForConfig(cfg)
 kubernetes:kubeClient=kubeClient.new(cfg)
-resourceMonitor:resourceInformer=informers.NewSharedInformerFactory(kubeClient,resync)
-informers:resourceInformer=resourceInformer.new(kubeClient,resync)
-main:>resourceMonitor.Run(stopCh)
-[c:loop]
-    resourceMonitor:>resourceInformer.Start(stopCh)
-    resourceInformer:// Updating cache with resources
-    resourceInformer:// every resync period
-    resourceMonitor:.sleep(resync)
-    resourceMonitor:policies=controller.GetPolicies()
-    [c:for policy in policies]
-        resourceMonitor:selector=resourceMonitor.GetCreatingPolicySelector(policy)
-        resourceMonitor:resources=resourceInformer.List(selector)
-        [c:for resource in resources]
  
-            [c:alt If PolicyFitsResource(policy, resource)]
-                resourceMonitor:.generated_resource=newResourceFromGenerator(policy)
-                resourceMonitor:kubeClient.createResourceOnCluster(generated_resource)
-            [/c]
-        [/c]
+ 
+controller:>controller.onPolicyCreated()
+ 
+controller:resourceMonitor.RunForPolicy(policy)
+resourceMonitor:.KindToResource(policy.Spec.Kind) -> resource
+resourceMonitor:RESTClient=kubeClient.RESTClient()
+resourceMonitor:Request=kubeClient.Get()
+resourceMonitor:Request=kubeClient.Resource(resource)
+resourceMonitor:ResourceList=kubeClient.Do()
+ 
+[c:for resource in ResourceList]
+    [c:alt If PolicyFitsResource(policy, resource)]
+        resourceMonitor:.return
+    --[else]
+        resourceMonitor:.// policy violation occured
+        resourceMonitor:.// recorder stands for recorder and broadcaster (for simplicity)
+        resourceMonitor:recorder=record.NewRecorder()
+        record:recorder=recorder.new()
+        resourceMonitor:.// create Event on cluster and write it to resource events
+        resourceMonitor:recorder.Event(resource, EventTypeWarning, Reason, Message)
     [/c]
 [/c]
 ```
