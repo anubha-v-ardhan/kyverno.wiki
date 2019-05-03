@@ -21,3 +21,40 @@ Next sequence diagram demonstrates Policy Violation Monitor work:
 
 
 ![img](https://github.com/nirmata/kube-policy/blob/NK-67_Validation_Patterns_Implementation/doc/PolicyViolationMonitor.png?raw=true)
+
+Diagram is written using [QSDE](http://sdedit.sourceforge.net/)
+Source:
+```
+main:kube-policy
+/resourceMonitor:ResourceMonitor
+/kubeClient:Clientset
+/resourceInformer:SharedInformerFactory
+controller:PolicyController
+kubernetes:go-client
+informers:go-client
+ 
+main:resourceMonitor=resourceMonitor.new(cfg, resync, controller)
+resourceMonitor:kubeClient=kubernetes.NewForConfig(cfg)
+kubernetes:kubeClient=kubeClient.new(cfg)
+resourceMonitor:resourceInformer=informers.NewSharedInformerFactory(kubeClient,resync)
+informers:resourceInformer=resourceInformer.new(kubeClient,resync)
+main:>resourceMonitor.Run(stopCh)
+[c:loop]
+    resourceMonitor:>resourceInformer.Start(stopCh)
+    resourceInformer:// Updating cache with resources
+    resourceInformer:// every resync period
+    resourceMonitor:.sleep(resync)
+    resourceMonitor:policies=controller.GetPolicies()
+    [c:for policy in policies]
+        resourceMonitor:selector=resourceMonitor.GetCreatingPolicySelector(policy)
+        resourceMonitor:resources=resourceInformer.List(selector)
+        [c:for resource in resources]
+ 
+            [c:alt If PolicyFitsResource(policy, resource)]
+                resourceMonitor:.generated_resource=newResourceFromGenerator(policy)
+                resourceMonitor:kubeClient.createResourceOnCluster(generated_resource)
+            [/c]
+        [/c]
+    [/c]
+[/c]
+```
