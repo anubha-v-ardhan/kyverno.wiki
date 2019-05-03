@@ -2,11 +2,11 @@
 Policy is the keystone in kube-policy project. 
 It is the way to control resource that allows changing and checking resources for some rules during creation.
 
-The policy is a Kubernetes custom defined resource. Policy Controller is used for simple access to this resource, because standard Kubernetes go-client doesn't know anything about our custom policy resource. See Policy Controller to learn more.
+The policy is a Kubernetes custom defined resource. Policy Controller implements the management of our resources. See Policy Controller to learn more.
 
-The policy contains a list of rules, each of which governs the behavior of the policy engine in relation to the single Kind of resources. In one policy there can be any number of rules, and each of the rules can contain mutation, validation and generation (only one for each type) elements for the target resource. The rules are executed in the order they are declared in the YAML policy file.
+The policy contains a list of rules, each of which governs the behavior of the policy engine in relation to the single Kind of resources. In one policy there can be any number of rules, and each of the rules can contain mutation, validation and generation elements for the target resource. The rules are executed in the order they are declared in the YAML policy file.
 
-After the very creation of the policy it is applied to already existing resources, writing violation events to this resources and log to itself. See Policy Violation for more details.
+When a policy is created, it is applied to all the existing resources for which it was created. If the resource does not comply with the policy, a violation record is created in the policy and the corresponding event for the resource that does not comply with the policy. See Policy Violation for more details.
 
 When user tries to create some resource it goes through Admission Webhooks first, undergoing mutations and validations using policies. See Admission Webhooks for more details. 
 
