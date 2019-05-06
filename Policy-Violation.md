@@ -3,7 +3,20 @@ The scenario when violation occures:
 1. There is some resource on the cluster
 2. New policy is created and it has validation block
 3. Violation Monitor gets from cluster a set of resources matching policy rule.
-4. If resource does not pass validation, new event is created inside resource body and log added to policy.
+4. If resource does not pass validation, new event is created inside resource and policy `Events` blocks.
+
+### Events
+Events are created only when violation occurs (only for existing resources when new policy is created)
+Events are must be displayed in both policy and resource. User can watch events using:
+```bash
+kubectl describe policy some-policy
+kubectl describe pod some-pod
+```
+Output will contain the same event text. That can be achieved by creating separate events for resource and policy OR by referencing same event in policy and resource.
+
+Event must be deleted if violation is no longer actutal:
+1. If resource is deleted
+2. If resource is updated to valid state (violation re-check runs in Validating Webhook on resource update, if it has violations)
 
 ### Policy Violation Monitor
 Policy Controller has a callback-functions that is subscribed for Policy resource creation/update/deletion. When policy is created, creation callback is called. If the policy has validation block, we will run Policy Violation Monitor inside this callback.
