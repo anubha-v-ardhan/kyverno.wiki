@@ -116,7 +116,7 @@ spec :
         #  Secret
       - kind: ConfigMap
         name: generated-config-map
-        # Copy from defines the original resource which will be copied to the new namespace. The form format of definition is <namespace/resource>.
+        # Copy from defines the original resource which will be copied to the new namespace.
         # If <namespace> is not specified, the resource will be copied from default namespace.
         copyFrom:
           namespace: default
