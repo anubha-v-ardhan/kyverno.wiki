@@ -1,6 +1,6 @@
 ### About
 
-Policy validation block is designed for validation of new (and possibly existing) resources in Kubernetes cluster. The controller uses [Validating Webhook](https://kubernetes.io/docs/reference/access-authn-authz/extensible-admission-controllers/#configure-admission-webhooks-on-the-fly) to allow or deny resource creation (and possibly resource changing).
+Policy validation block is designed for validation of new (and possibly existing) resources in Kubernetes cluster. `kube-policy` uses [Validating Webhook](https://kubernetes.io/docs/reference/access-authn-authz/extensible-admission-controllers/#configure-admission-webhooks-on-the-fly) to allow or deny resource creation (and possibly resource changing).
 
 The main idea is in the usage of patterns for requested resource. If the resource which is created (or, possibly, changed) in the cluster have supported Kind and matches the pattern, its creation (or changing) is allowed, otherwise - denied.
 
