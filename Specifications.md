@@ -4,7 +4,7 @@
         * Patch
     * [Validation](https://github.com/nirmata/kube-policy/wiki/Validation)
     * [Generation](https://github.com/nirmata/kube-policy/wiki/Generation)
-* Policy Controller
+* [Policy Controller](https://github.com/nirmata/kube-policy/wiki/Policy-Controller)
 * Admission Webhooks
     * Mutating Webhook
     * Validating Webhook
