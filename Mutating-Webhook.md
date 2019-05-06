@@ -3,7 +3,7 @@ Mutating Webhook receives Admission Request from Kubernetes. This request contai
 
 ### Description
 Policy has several ways to mutate the resource:
-* Mutation overlays
+* [Mutation overlays](https://github.com/nirmata/kube-policy/wiki/Mutation-Overlay)
 * Patches
 
 Patches are implemented due to the JSON-patch specification ([RFC6902](https://tools.ietf.org/html/rfc6902)). 
