@@ -2,7 +2,7 @@
     * Mutation
         * [Mutation Overlay](https://github.com/nirmata/kube-policy/wiki/Mutation-Overlay)
         * Patch
-    * Validation
+    * [Validation](https://github.com/nirmata/kube-policy/wiki/Validation)
     * Generation
 * Policy Controller
 * Admission Webhooks
