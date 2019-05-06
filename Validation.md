@@ -68,7 +68,7 @@ spec :
                 - containerPort: 443|6443
 status:
   log:
-  - timestamp: "2018 May 02 15:04:05.759"
+  - timestamp: "2018-02-15T04:05:45Z"
     event: 'FAILED "Deployment of *nirmata* images" validate'
     resource: 'default/deployments/test1'
     message: '"spec/template/spec/containers/image" should have the "*:latest" format. Actual: "image:v1"'
