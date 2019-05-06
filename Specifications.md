@@ -6,6 +6,6 @@
     * [Generation](https://github.com/nirmata/kube-policy/wiki/Generation)
 * [Policy Controller](https://github.com/nirmata/kube-policy/wiki/Policy-Controller)
 * [Admission Webhooks](https://github.com/nirmata/kube-policy/wiki/Admission-Webhooks)
-    * [Mutating Webhook](Mutating Webhook)
+    * [Mutating Webhook](https://github.com/nirmata/kube-policy/wiki/Mutating-Webhook)
     * Validating Webhook
 * [Policy Violation](https://github.com/nirmata/kube-policy/wiki/Policy-Violation)
