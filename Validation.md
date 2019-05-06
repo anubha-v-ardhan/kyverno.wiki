@@ -1,0 +1,123 @@
+### About
+
+Policy validation block is designed for validation of new (and possibly existing) resources in Kubernetes cluster. The controller uses [Validating Webhook](https://kubernetes.io/docs/reference/access-authn-authz/extensible-admission-controllers/#configure-admission-webhooks-on-the-fly) to allow or deny resource creation (and possibly resource changing).
+
+
+```yaml
+apiVersion : policy.nirmata.io/v1alpha1
+kind : Policy
+metadata :
+  name : example-policy
+spec :
+  rules:
+    # General description
+    - resource:
+        kind: <supported_resource_type>
+        # Name is optional. By default validation policy is applicable to any resource of supported kind.
+        name: <resource_name>
+        # Selector is optional. By default validation policy is applicable to any resource of supported kind.
+        selector: <resources_selector>
+      # Message is optional. The controller should show well-readable message by default.
+      message: "Message why the current resource can't pass the validation"
+      # The simplest condition which checks label "app"
+      validate:
+        metadata:
+          labels:
+            # validate supports wildcard characters ? and * in string values.
+            # ? - any single character
+            # * - any characters (with length from 0 to infinity)
+            # The next expression means that the "app" label should be explicitly set to the resource before creation
+            app: ?
+           
+    # Check some Deployment properties + check whether the containers with "latest" version have imagePullPolicy: "Always".
+    - resource:
+        # Matched for all deployments
+        kind: Deployment
+      # The main fields of objects inside lists, which will be checked for neighboring and child fields.
+      # If these fields doesn't set, every object field considered main: if the current example doesn't contain    
+      validate:
+        spec:
+          # The example of logical expression for integers.
+          # Supported operators:
+          #  < (less)
+          #  > (greater)
+          #  ! (not)
+          #  | (or)
+          # integer value without sign (equals).
+          replicas: !0
+          revisionHistoryLimit: >5
+          template:
+            spec:
+              containers:
+              # Any field value in parentheses is an anchor and is used as the "if" block for all expressions in clild tree
+              # The next expression means, that the policy expects images with "latest" version in the list of containers
+              - (image): "*:latest"
+                # This expression means that the image with "latest" version should have "Always" value in imagePullPolicy field
+                imagePullPolicy: "Always"
+                ports:
+                # This expression means that the container from image with "latest" version should have ports 443 or 6443
+                - containerPort: 443|6443
+status:
+  log:
+  - timestamp: "2018 May 02 15:04:05.759"
+    event: 'FAILED "Deployment of *nirmata* images" validate'
+    resource: 'default/deployments/test1'
+    message: '"spec/template/spec/containers/image" should have the "*:latest" format. Actual: "image:v1"'
+  ...
+ 
+### Specific validations ###
+     
+    # 1. Allow container from a list of registries
+spec:
+  rules:
+    - resource:
+        kind: Deployment
+      validate:
+        template:
+          spec:
+            containers:
+            # Checks if the image path of "privateApp" container starts with "https://private.registry.io" OR "https://another-private.registry.io"
+            # If some property contains operator | as a normal part of its value, it should be escaped by backslash: "\|".
+            - name: privateApp
+              path: "https://private.registry.io*|https://another-private.registry.io*"
+               
+    # 2. Check whether probe intervals are greater than 10s
+    - resource:
+        kind: Pod
+      validate:
+        containers:
+        # In this case every object in containers list will be checked for pattern
+        - (name): *
+          livenessProbe:
+            periodSeconds: >10
+     
+    # 3. Disallow hostPath in volumes
+    - resource:
+        kind: Pod
+      validate:
+        volumes:
+        - (name): *
+          hostPath: null
+           
+    # 4. Disallow nodePort is services
+    - resource:
+        kind: Service
+      validate:
+        spec:
+          ports:
+          - port: *
+            nodePort: null
+             
+    # 5. Disallow memory resource requests > 8Gi
+    - resource:
+        kind: Pod
+      validate:
+        spec:
+          containers:
+          - (name): *
+            resources:
+              requests:
+                # If the value contains logical operator, the integer after it will be checked. Not numeric characters will be a part of pattern.
+                # The OR operator can combine the patterns with logical expressions and text patterns.
+                memory: "<9Gi|<8193Mi"
+```
