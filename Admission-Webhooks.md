@@ -1,5 +1,6 @@
 ### About
-Admission Webhooks are responsible for hooking resource creation and resource update before it happens on cluster.
+`kube-policy` webhooks are implementation of Kuberenetes core feature - [Admission Webhooks](https://kubernetes.io/docs/reference/access-authn-authz/extensible-admission-controllers/#what-are-admission-webhooks)
+They are responsible for hooking resource creation and resource update before it happens on cluster.
 There are two hook types:
 * Mutating Webhook. Responsible for applying changes to resource that is being created (if necessary). Can disallow resource creation.
 * Validating Webhook. Responsible for checking resource content with some rules. Must disallow resource creation, if check fails.
