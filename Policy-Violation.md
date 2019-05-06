@@ -6,7 +6,7 @@ The scenario when violation occures:
 4. If resource does not pass validation, new event is created inside resource and policy `Events` blocks.
 
 ### Events
-Events are created only when violation occurs (only for existing resources when new policy is created)
+Events are created only when violation occurs (only for existing resources when new policy is created or existing resource is updated)
 Events are must be displayed in both policy and resource. User can watch events using:
 ```bash
 kubectl describe policy some-policy
