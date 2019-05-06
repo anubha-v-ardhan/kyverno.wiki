@@ -13,11 +13,9 @@ spec:
   rules:
   - resource:
       ...
-    # The start of overlay definition
-    overlay:
-      # Optional. Determines what field is considered main when the patching with replacing should be applied to the object.
-      # Mandatory. Describes desired changes
-      content:
+    mutate:
+      # The start of overlay definition
+      overlay:
         metadata:
           labels:
             label: <value-to-be-replaced-or-added>
@@ -61,7 +59,7 @@ subsets:
 The overlay is:
 ```yaml
 apiVersion: policy.nirmata.io/v1alpha1
-kind: MutationPolicy
+kind: Policy
 metadata:
   name: policy-endpoints
 spec:
@@ -69,8 +67,8 @@ spec:
   - resource:
       # Applied to all endpoints
       kind : Endpoints
-    overlay:
-      content:
+    mutate:
+      overlay:
         metadata:
           labels:
             label: test-replaced
@@ -116,7 +114,7 @@ subsets:
 ##### Overlay with addition
 ```yaml
 apiVersion: policy.nirmata.io/v1alpha1
-kind: MutationPolicy
+kind: Policy
 metadata:
   name: policy-endpoints
 spec:
@@ -124,8 +122,8 @@ spec:
   - resource:
       # Applied to all endpoints
       kind : Endpoints
-    overlay:
-      content:
+    mutate:
+      overlay:
         subsets:
         - addresses:
           - ip: 192.168.10.172
@@ -179,7 +177,7 @@ subsets:
 ##### Patch with addition
 ```yaml
 apiVersion: policy.nirmata.io/v1alpha1
-kind: MutationPolicy
+kind: Policy
 metadata:
   name: policy-endpoints
 spec:
@@ -244,7 +242,7 @@ subsets:
 ##### Overlay with addition
 ```yaml
 apiVersion : policy.nirmata.io/v1alpha1
-kind : MutationPolicy
+kind : Policy
 metadata :
   name : policy-endpoints
 spec :
@@ -252,8 +250,8 @@ spec :
   - resource:
       # Applied to all endpoints
       kind : Endpoints
-    overlay:
-      content:
+    mutate:
+      overlay:
         subsets:
         - ports:
           - (name): secure-connection
