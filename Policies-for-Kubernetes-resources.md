@@ -141,16 +141,16 @@ spec :
 status:
   # logs are sorted by timestamp in order from new to old
   log:
-    - timestamp: "2018 May 02 15:45:37.365"
+    - timestamp: "2018-02-15T14:37:36Z"
       # Format: 'SUCCESS/FAILED/<other> rule_name feature_name'
       event: 'FAILED "Generators for all namespaces" generate'
       resource: 'new-namespace'
       message: 'Cannot find resource "default/sample-config-map"'
-    - timestamp: "2018 May 02 15:42:02.003"
+    - timestamp: "2018-02-15T14:37:37Z"
       event: 'SUCCESS'
       resource: 'default/deployments/test2'
       message: 'Successfully created'
-    - timestamp: "2018 May 02 15:04:05.759"
+    - timestamp: "2018-02-15T14:37:38Z"
       event: 'FAILED "Deployment of *nirmata* images" validate'
       resource: 'default/deployments/test1'
       message: '"spec/template/spec/containers/image" should have the "*:latest" format. Actual: "image:v1"'
