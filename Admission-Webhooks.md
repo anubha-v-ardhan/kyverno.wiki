@@ -10,4 +10,4 @@ Validating webhook executes after mutating webhook.
 ### Registration
 `kube-policy` project runs inside cluster and registers Admission Webhooks on its own. It fills `admissionregistration.Webhook` struct with service info (reference to service resource and path) and creates MutatingWebhookConfiguration (ValidatingWebhookConfiguration) resource to register our webhooks.
 
-After `kube-policy` was stopped, corresponding MutatingWebhookConfiguration and ValidatingWebhookConfiguration must be deleted from the cluster. So we added `kube-policy deployment` as owner reference for this configs.
+After `kube-policy` has stopped, corresponding MutatingWebhookConfiguration and ValidatingWebhookConfiguration must be deleted from the cluster. So we added `kube-policy deployment` as owner reference for this configs.
