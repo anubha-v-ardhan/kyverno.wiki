@@ -44,9 +44,7 @@ metadata:
 data:
   database: mongodb
   database_uri: mongodb://localhost:27017
-  keys:
-  - 771 
-  - 42
+  keys: 771 | 42
 ```
 
 Policy that generates ConfigMap for new namespaces:
@@ -67,9 +65,7 @@ spec:
           namespace: default
           name: example-configmap 
       data:
-        keys:
-        - 100
-        - 200
+        keys: 100 | 200
 ```
 
 New namespace is created with name `sample-namespace`
@@ -83,7 +79,5 @@ metadata:
 data:
   database: mongodb
   database_uri: mongodb://localhost:27017
-  keys:
-  - 100
-  - 200
+  keys: 100 | 200
 ```
