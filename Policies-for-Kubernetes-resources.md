@@ -154,6 +154,11 @@ status:
       event: 'FAILED "Deployment of *nirmata* images" validate'
       resource: 'default/deployments/test1'
       message: '"spec/template/spec/containers/image" should have the "*:latest" format. Actual: "image:v1"'
+  violations:
+    - kind: Deployment
+      resource: default/test1
+      rule: "Deployment of *nirmata* images"
+      message: '"spec/template/spec/containers/image" should have the "*:latest" format. Actual: "image:v1"'
 ```
 ### Hierarchical scheme
 The hierarchical scheme of the policy is as follows below. Use this scheme for writing validation block in Policy CRD file. 
@@ -190,5 +195,10 @@ status:
     - timestamp: time.Time
       event: string
       resource: string
+      message: string
+  violations:
+    - kind: string
+      resource: string
+      rule: string
       message: string
 ```
