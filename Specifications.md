@@ -9,4 +9,4 @@
     * [Mutating Webhook](https://github.com/nirmata/kube-policy/wiki/Mutating-Webhook)
     * Validating Webhook
 * [Policy Violation](https://github.com/nirmata/kube-policy/wiki/Policy-Violation)
-* Event
+* [Events](https://github.com/nirmata/kube-policy/wiki/Events)
