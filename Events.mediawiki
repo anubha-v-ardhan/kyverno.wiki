@@ -1,0 +1,50 @@
+== Event Format == 
+{| 
+! Type
+! Reason
+! Object / Resource
+! Message
+|-
+|Policy / Supported Resource
+|Normal / Warning
+|Short description of the event
+|Detailed description of the event
+|}
+
+== Types of Reason == 
+{|
+! Reason
+! Description
+|-
+| PolicyViolation || Resource violates the policy
+|-
+|PolicyApplied || Application of policy
+|-
+|RequestBlocked || Resource creation / update blocked
+|}
+
+== Types of Message == 
+{|
+! ID
+! Scenario
+! Type
+! Reason
+! Object
+! Message Description
+|-
+| 1 || Policy creation / update || Warning || PolicyViolation || Policy || Failed to satisfy policy on resource {resource_name}. The following rules []{rule_name} failed to apply. Created Policy Violation {violation_id}
+|-
+| 2 || Policy creation / update || Warning || PolicyViolation || Resource || Failed to process rule {rule_name} of policy {policy_name}. Created Policy Violation {violation_id}
+|-
+| 3 || Resource creation || Normal || PolicyApplied || Policy || Policy applied successfully on the resource {resource_name}
+|-
+| 4 || Resource creation || Normal || PolicyApplied || Resource || Rule {rule_name} of Policy {policy_name} applied successfully
+|-
+| 5 || Resource creation || Warning || RequestBlocked || Policy || Failed to apply policy, blocked creation of resource {resource_name}. The following rules []{rule_name} failed to apply
+|-
+| 6 || Resource update || Warning || RequestBlocked || Resource || Failed to apply rule {rule_name} of policy {policy_name} Blocked update of the resource.
+|-
+| 7 || Resource update || Warning || RequestBlocked || Policy || Failed to apply policy on resource {resource_name}. Blocked update of the resource. The following rules []{rule_name} failed to apply
+|-
+| 8* || Resource creation || Warning || RequestBlocked || Policy || //Policy applied but API-server reject the resource creation//
+|}
