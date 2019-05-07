@@ -48,3 +48,10 @@
 |-
 | 8* || Resource creation || Warning || Policy || RequestBlocked || //Policy applied but API-server reject the resource creation//
 |}
+
+
+```
+# To create an event:
+Message := msgBuilder(ID, args{}) 
+eventBuilder.Create(*Policy, TYPE, REASON, Message)
+```
