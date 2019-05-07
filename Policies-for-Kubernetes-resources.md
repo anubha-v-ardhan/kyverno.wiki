@@ -155,7 +155,8 @@ status:
       resource: 'default/deployments/test1'
       message: '"spec/template/spec/containers/image" should have the "*:latest" format. Actual: "image:v1"'
   violations:
-    - kind: Deployment
+    - created: "2018-02-15T14:37:38Z"
+      kind: Deployment
       resource: default/test1
       rule: "Deployment of *nirmata* images"
       message: '"spec/template/spec/containers/image" should have the "*:latest" format. Actual: "image:v1"'
@@ -197,7 +198,8 @@ status:
       resource: string
       message: string
   violations:
-    - kind: string
+    - created: time.Time
+      kind: string
       resource: string
       rule: string
       message: string
