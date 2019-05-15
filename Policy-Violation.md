@@ -1,11 +1,15 @@
 ### Policy Violation
+Policy Violations are generated when existing resources do not comply with a policy. Whenever there is an event(create/update/remove) for policy, we will process this policy against the matched existing resources. If there is any change (returned JsonPatch is not empty), we will add a violation to policy to indicate that.
+
 The scenario when violation occures:
 1. There is some resource on the cluster
-2. New policy is created and it has validation block
-3. Violation Monitor gets from cluster a set of resources matching policy rule.
-4. If resource does not pass validation, new event is created inside resource and policy `Events` blocks.
+2. New policy is created and it has either mutation or validation block
+3. Violation Monitor gets from cluster a set of resources matching policy rule
+4. Violation will be created with the following case:
+   - If resource violates the mutation rule
+   - If resource does not pass validation
 
-### Events
+### [Events](https://github.com/nirmata/kube-policy/wiki/Events)
 Events are created only when violation occurs (only for existing resources when new policy is created or existing resource is updated)
 Events are must be displayed in both policy and resource. User can watch events using:
 ```bash
