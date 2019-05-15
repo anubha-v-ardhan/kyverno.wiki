@@ -13,6 +13,6 @@ The policy-engine package exposes standalone functions to process policies, retu
 ```
 Mutate(policy kubepolicy.Policy, rawResource []byte, gvk metav1.GroupVersionKind) ([]mutation.PatchBytes, Violations, Events)
 Validate(policy kubepolicy.Policy, rawResource []byte, gvk metav1.GroupVersionKind) (bool, Events)
-Generate(policy kubepolicy.Policy, rawResource []byte) (generator *kubepolicy.Generation, namespace string, err error)
+Generate(policy kubepolicy.Policy, rawResource []byte) []GenerationResponse
 ```
 Detailed implementation documented in [#23](https://github.com/nirmata/kube-policy/issues/23).
