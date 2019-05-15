@@ -1,3 +1,8 @@
+Events will be created with the changes(update/create/remove) of resources / policies. Adding events helps to keep track of actions happens in the cluster. Events are displayed in both policy and resource. User can watch events using:
+```bash
+kubectl describe policy some-policy
+kubectl describe pod some-pod
+```
 == Event Format == 
 {| 
 ! Type
