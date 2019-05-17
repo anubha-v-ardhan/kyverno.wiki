@@ -10,6 +10,17 @@ The main idea is in the usage of patterns for requested resource. If the resourc
 3. The validation of siblings is performed only when one of the fields is matching his value in "validate". Use parentheses property to explicitly define the main field for which siblings and children will be checked.
 4. The validation of children fields is performed only if parent object matches the condition.
 
+### Supported patterns
+#### Wildcards
+Next wildcard operations are supported:
+1. `*` - any number of any characters
+2. `?` - one any character
+
+#### Operators
+Next operators are supported:
+1. `<`, `>`, `>=`, `<=`, `!=` - relational operators
+2. `|` - logical operator
+3. For equality use no operator: `5 | 10` - this operator means that value can be 5 or 10.
 ### Definition
 
 ```yaml
