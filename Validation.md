@@ -37,17 +37,19 @@ spec :
         name: <resource_name>
         # Selector is optional. By default validation policy is applicable to any resource of supported kind.
         selector: <resources_selector>
-      # Message is optional. The controller should show well-readable message by default.
-      message: "Message why the current resource can't pass the validation"
+
       # The simplest condition which checks label "app"
       validate:
-        metadata:
-          labels:
-            # validate supports wildcard characters ? and * in string values.
-            # ? - any single character
-            # * - any characters (with length from 0 to infinity)
-            # The next expression means that the "app" label should be explicitly set to the resource before creation
-            app: ?
+        # Message is optional. The controller should show well-readable message by default.
+        message: "Message why the current resource can't pass the validation"
+        pattern:
+          metadata:
+            labels:
+              # validate supports wildcard characters ? and * in string values.
+              # ? - any single character
+              # * - any characters (with length from 0 to infinity)
+              # The next expression means that the "app" label should be explicitly set to the resource before creation
+              app: ?
            
     # Check some Deployment properties + check whether the containers with "latest" version have imagePullPolicy: "Always".
     - resource:
