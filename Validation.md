@@ -89,51 +89,56 @@ spec:
     - resource:
         kind: Deployment
       validate:
-        template:
-          spec:
-            containers:
-            # Checks if the image path of "privateApp" container starts with "https://private.registry.io" OR "https://another-private.registry.io"
-            # If some property contains operator | as a normal part of its value, it should be escaped by backslash: "\|".
-            - name: privateApp
-              path: "https://private.registry.io*|https://another-private.registry.io*"
+        pattern:
+          template:
+            spec:
+              containers:
+              # Checks if the image path of "privateApp" container starts with "https://private.registry.io" OR "https://another-private.registry.io"
+              # If some property contains operator | as a normal part of its value, it should be escaped by backslash: "\|".
+              - name: privateApp
+                path: "https://private.registry.io*|https://another-private.registry.io*"
                
     # 2. Check whether probe intervals are greater than 10s
     - resource:
         kind: Pod
       validate:
-        containers:
-        # In this case every object in containers list will be checked for pattern
-        - (name): *
-          livenessProbe:
-            periodSeconds: >10
+        pattern:
+          containers:
+          # In this case every object in containers list will be checked for pattern
+          - (name): *
+            livenessProbe:
+              periodSeconds: >10
      
     # 3. Disallow hostPath in volumes
     - resource:
         kind: Pod
       validate:
-        volumes:
-        - (name): *
-          hostPath: null
+        pattern:
+          volumes:
+          - (name): *
+            hostPath: null
            
     # 4. Disallow nodePort is services
     - resource:
         kind: Service
       validate:
-        spec:
-          ports:
-          - port: *
-            nodePort: null
+        pattern:
+          spec:
+            ports:
+            - port: *
+              nodePort: null
              
     # 5. Disallow memory resource requests > 8Gi
     - resource:
         kind: Pod
       validate:
-        spec:
-          containers:
-          - (name): *
-            resources:
-              requests:
-                # If the value contains logical operator, the integer after it will be checked. Not numeric characters will be a part of pattern.
-                # The OR operator can combine the patterns with logical expressions and text patterns.
-                memory: "<9Gi|<8193Mi"
+        pattern:
+          spec:
+            containers:
+            - (name): *
+              resources:
+                requests:
+                  # If the value contains logical operator, the integer after it will be checked. Not numeric characters will be a part of pattern.
+                  # The OR operator can combine the patterns with logical expressions and text patterns.
+                  memory: "<9Gi|<8193Mi"
 ```
