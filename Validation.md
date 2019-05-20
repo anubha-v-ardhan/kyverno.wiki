@@ -58,27 +58,21 @@ spec :
       # The main fields of objects inside lists, which will be checked for neighboring and child fields.
       # If these fields doesn't set, every object field considered main: if the current example doesn't contain    
       validate:
-        spec:
-          # The example of logical expression for integers.
-          # Supported operators:
-          #  < (less)
-          #  > (greater)
-          #  ! (not)
-          #  | (or)
-          # integer value without sign (equals).
-          replicas: !0
-          revisionHistoryLimit: >5
-          template:
-            spec:
-              containers:
-              # Any field value in parentheses is an anchor and is used as the "if" block for all expressions in clild tree
-              # The next expression means, that the policy expects images with "latest" version in the list of containers
-              - (image): "*:latest"
-                # This expression means that the image with "latest" version should have "Always" value in imagePullPolicy field
-                imagePullPolicy: "Always"
-                ports:
-                # This expression means that the container from image with "latest" version should have ports 443 or 6443
-                - containerPort: 443|6443
+        pattern:
+          spec:
+            replicas: !0
+            revisionHistoryLimit: >5
+            template:
+              spec:
+                containers:
+                # Any field value in parentheses is an anchor and is used as the "if" block for all expressions in clild tree
+                # The next expression means, that the policy expects images with "latest" version in the list of containers
+                - (image): "*:latest"
+                  # This expression means that the image with "latest" version should have "Always" value in imagePullPolicy field
+                  imagePullPolicy: "Always"
+                  ports:
+                  # This expression means that the container from image with "latest" version should have ports 443 or 6443
+                  - containerPort: 443|6443
 status:
   log:
   - timestamp: "2018-02-15T04:05:45Z"
