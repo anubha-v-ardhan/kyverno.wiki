@@ -1,6 +1,6 @@
-# Kyverno Wiki
+# Kyverno Dev Wiki
 
-Welcome to the Kyverno wiki!
+Welcome to the Kyverno Dev wiki!
 
 The wiki is maintained and used by the Kyverno development team. For user documentation please see https://github.com/nirmata/kyverno/documentation.
 
