@@ -9,5 +9,5 @@ The wiki is maintained and used by the Kyverno development team. For user docume
 * [Building](https://github.com/nirmata/kube-policy/wiki/Building)
 * [Running](https://github.com/nirmata/kube-policy/wiki/Running)
 * [Specifications](https://github.com/nirmata/kube-policy/wiki/Specifications)
-* [Contributing](https://github.com/nirmata/kube-policy/wiki/Contributing)
+* [Development](https://github.com/nirmata/kube-policy/wiki/Development)
 
