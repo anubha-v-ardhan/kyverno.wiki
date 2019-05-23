@@ -13,13 +13,13 @@ Code generation for the CRD controller depends on kubernetes/hack, so before usi
 
 ## Cloning
 
-`git clone https://github.com/nirmata/kube-policy.git $GOPATH/src/github.com/nirmata/kube-policy`
+`git clone https://github.com/nirmata/kyverno.git $GOPATH/src/github.com/nirmata/kyverno`
 
 Make sure that you use exactly the same subdirectory of the `$GOPATH` as shown above.
 
 ## Restore dependencies
 
-Navigate to the kube-policy project dir and execute the following command:
+Navigate to the Kyverno project dir and execute the following command:
 `dep ensure`
 
 This will install the necessary dependencies described in Gopkg.toml
