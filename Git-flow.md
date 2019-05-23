@@ -12,6 +12,6 @@ We work using [GitHub flow](https://www.atlassian.com/git/tutorials/comparing-wo
 * Should not have unused and commented code, as well as unused resources.
 * Should be confirmed by an actual Development Manager of the project.
 
-5. Before creating a new version of the product, the **master** branch is merged to the **release** branch. Then the **release** branch should be used to stabilize project of corresponding version.
+5. Before creating a new version of the product, the **master** branch is merged to the **release** branch. Then the **release** branch is used to stabilize project of corresponding version.
 
 6. After pull request is merged to the **master** branch, delete **working branch**.
