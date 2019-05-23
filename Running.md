@@ -6,7 +6,7 @@ To run controller using a kubeconfig you should prepare TLS key/certificate pair
 2. Open `crd/MutatingWebhookConfiguration_local.yaml` and replace `${CA_BUNDLE}` with the contents of the clipboard.
 3. Open `~/.kube/config` again and copy the IP of the `server` value, for example `192.168.10.117`.
 4. Run `scripts/deploy-controller.sh --service=localhost --serverIp=<server_IP>`, where `<server_IP>` is a server from the clipboard. This scripts will generate TLS certificate for webhook server and register this webhook in the cluster. Also it registers CustomResource `Policy`.
-5. Start the controller using the following command: `sudo kube-policy --cert=certs/server.crt --key=certs/server-key.pem --kubeconfig=~/.kube/config`
+5. Start the controller using the following command: `sudo kyverno --cert=certs/server.crt --key=certs/server-key.pem --kubeconfig=~/.kube/config`
 
 
 ### Troubleshooting
@@ -15,12 +15,12 @@ To run controller using a kubeconfig you should prepare TLS key/certificate pair
 
 _This issue is always actual for now._
 
-If the kube-policy image is in private repo, you should probably see **ImagePullBackOff** as a STATUS of controller's pod. That's because cluster lacks credentials for this repo. To add credentials to the cluster, do the next steps:
+If the kyverno image is in private repo, you should probably see **ImagePullBackOff** as a STATUS of controller's pod. That's because cluster lacks credentials for this repo. To add credentials to the cluster, do the next steps:
 1. Delete previous installation:
 
     `kubectl delete -f definitions/install.yaml`
 
-    `kubectl delete MutatingWebhookConfiguration nirmata-kube-policy-webhook-cfg`
+    `kubectl delete MutatingWebhookConfiguration nirmata-kyverno-webhook-cfg`
 
 2. Login to docker:
 
