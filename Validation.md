@@ -1,11 +1,11 @@
 ### About
 
-Policy validation block is designed for validation of new (and possibly existing) resources in Kubernetes cluster. `kube-policy` uses [Validating Webhook](https://kubernetes.io/docs/reference/access-authn-authz/extensible-admission-controllers/#configure-admission-webhooks-on-the-fly) to allow or deny resource creation (and possibly resource changing).
+Policy validation block is designed for validation of new (and possibly existing) resources in Kubernetes cluster. `kyverno` uses [Validating Webhook](https://kubernetes.io/docs/reference/access-authn-authz/extensible-admission-controllers/#configure-admission-webhooks-on-the-fly) to allow or deny resource creation (and possibly resource changing).
 
 The main idea is in the usage of patterns for requested resource. If the resource which is created (or, possibly, changed) in the cluster have supported Kind and matches the pattern, its creation (or changing) is allowed, otherwise - denied.
 
 ### Principles
-1. Validation checks only fields that explicitly defined, any undefined field is treated as wildcard *. This is the common rule for every part of the policy except of Kind in the policy description: the list of supported resources controlled by the policies is declared in kube-policy speification.
+1. Validation checks only fields that explicitly defined, any undefined field is treated as wildcard *. This is the common rule for every part of the policy except of Kind in the policy description: the list of supported resources controlled by the policies is declared in kyverno speification.
 2. What is defined in "validate" should exist in the requested resource. If some field is described in "validate" with any value (except *, which is useless), and it is not contained in requested resource, the validation will fail.
 3. The validation of siblings is performed only when one of the fields is matching his value in "validate". Use parentheses property to explicitly define the main field for which siblings and children will be checked.
 4. The validation of children fields is performed only if parent object matches the condition.
