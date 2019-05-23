@@ -1,5 +1,5 @@
 ### About
-Policy is the keystone in kube-policy project. 
+Policy is the keystone in Kyverno project. 
 It is the way to control resource that allows changing and checking resources for some rules during creation.
 
 The policy is a Kubernetes custom defined resource. Policy Controller implements the management of our resources. See Policy Controller to learn more.
