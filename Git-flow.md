@@ -1,4 +1,4 @@
-We work using [GitHub flow](https://www.atlassian.com/git/tutorials/comparing-workflows) with stable branches for releases. The work is performed in separate branches that merge into the **master** branch. When a new version is released, the version branch is created (for example, `release-0.1`). Working with the repository looks like this:
+We work using [GitHub flow](https://www.atlassian.com/git/tutorials/comparing-workflows) with stable branches for releases. The work is performed in separate branches that merge into the **master** branch. When a new version is released, the **release** branch is created (for example, `release-0.1`). Working with the repository looks like this:
 
 1. Dev-manager creates and assigns the issue to the developer. Developer discuses solution with teammates, adds specification and architecture. After approve go to the next step.
 
