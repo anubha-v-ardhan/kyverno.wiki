@@ -1,3 +1,4 @@
 Before contributing your code, please read our workflow.
 
-* [Workflow](https://github.com/nirmata/kube-policy/wiki/Workflow)
+* [Git flow](https://github.com/nirmata/kyverno/wiki/Git-flow)
+* [Starting a task](https://github.com/nirmata/kyverno/wiki/Starting-a-task)
