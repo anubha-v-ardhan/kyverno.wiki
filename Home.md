@@ -10,4 +10,4 @@ The wiki is maintained and used by the Kyverno development team. For user docume
 * [Running](https://github.com/nirmata/kube-policy/wiki/Running)
 * [Specifications](https://github.com/nirmata/kube-policy/wiki/Specifications)
 * [Development](https://github.com/nirmata/kube-policy/wiki/Development)
-
+* [Continuous Integration](https://github.com/nirmata/kyverno/wiki/Continuous-Integration)
