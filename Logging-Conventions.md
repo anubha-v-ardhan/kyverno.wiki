@@ -2,26 +2,24 @@ The following convention is to be followed for glog levels.
 * glog.Errorf() - Always an Error. Stops the flow of application
 * glog.Warningf() - Unexpected, but not error and application can continue
 * glog.Infof() has multiple levels:
-  * glog.V(0) - ALWAYS visible to operator
-    * CLI argument handling
-  * glog.V(1) - config information
-  * glog.V(2) - default logging
+  * glog.V(0) - Important messages. ALWAYS visible to operator: phases of loading, notification about starting/ending of big peace of work. Examples:
+    * log with notification about the policy controller is created
+    * log about successful validation
+  * glog.V(1) - Configuration. Logging of program parameters and changes in program's environment, for example:
+    * logging of a path to used kubeconfig
+    * Log with name of TLS-secret used by webhook server
+  * glog.V(2) - Default level. Helps to understand exact program flow, marks for logical branches with all important information:
     * HTTP requests and exit code
-    * Policy updates from controller
-    * Policy application on kinds that satisfy the conditions(name or selector matches)
-      * Successful policy: policy name and resource information
-      * Failure policy: policy, rule, and resource information
+    * starting of mutation by overlays or by patches with parameters
     * create/update/delete of k8 resource
-    * failure to find any k8 resource
-  * glog.V(3) - extended information
-    * application of the policy on kinds that do not satisfy the conditions.
+    * ... and so on
+  * glog.V(3) - Debug level. Information which can be used to diagnose problems, but which is not so important in normal program flow:
+    * full body of admission request.
     * steps involved in each rule application
-    * resource -> kind query
-  * glog.V(4) - Debug level verbosity
-    * Logging parts of the code that might be a potential issue and require re-work.
-  * glog.V(5) - Trace level verbosity
-    * understand steps the steps leading to errors and warnings
-    * used for detailed troubleshooting
+  * glog.V(4) - Trace level. Logs that can be used while developing a new component or to diagnose very complicated issues:
+    * logging of all parameters of the function
+    * marks in the beginning and in the end of the function
+    * additional logs added to solve specific problem
 
 The practical default level is V(2). The log levels can be changed by passing `-v=X` where X is the desired maximum level to log.
 
