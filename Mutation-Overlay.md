@@ -219,7 +219,7 @@ subsets:
     port: 80
     protocol: UDP
 ```
-#### Working with anchors
+### Working with anchors
 You can use overlays to merge objects inside lists using parentheses:
 
 ##### Base
@@ -272,5 +272,116 @@ subsets:
     port: 6443
     protocol: TCP
 ```
-
 In this example the object in list **ports** was merged by field **name**.
+
+### Add element if it does not exist
+By default when we specify some key in overlay, the value that is stored by this key will be added to requested resource, if it does not exist in this resource, or it will replace already existing value.
+
+**+(key)** syntax allows to prevent replacing value in the target resource, if this key exists there:
+##### Base
+```yaml
+apiVersion: v1
+kind: Endpoints
+metadata:
+  name: test-endpoint
+  labels:
+    label: test
+subsets:
+- addresses:
+  - ip: 192.168.10.171
+  ports:
+  - name: secure-connection
+    port: 443
+    protocol: TCP
+```
+##### Overlay
+```yaml
+apiVersion: policy.nirmata.io/v1alpha1
+kind: Policy
+metadata:
+  name: policy-endpoints
+spec:
+  rules:
+  - resource:
+      # Applied to all endpoints
+      kind: Endpoints
+    overlay:
+      subsets:
+      - addresses:
+        - ip: 192.168.10.171
+        ports:
+        - (name): *-connection
+          +(port): 80
+```
+##### Result
+```yaml
+apiVersion: v1
+kind: Endpoints
+metadata:
+  name: test-endpoint
+  labels:
+    label: test
+subsets:
+- addresses:
+  - ip: 192.168.10.171
+  ports:
+  - name: secure-connection
+    port: 443
+    protocol: TCP
+```
+
+Here port is not replaced, because it already exists in base resource.
+
+##### Base
+```yaml
+apiVersion: v1
+kind: Endpoints
+metadata:
+  name: test-endpoint
+  labels:
+    label: test
+subsets:
+- addresses:
+  - ip: 192.168.10.171
+  ports:
+  - name: secure-connection
+    protocol: TCP
+```
+##### Overlay
+```yaml
+apiVersion: policy.nirmata.io/v1alpha1
+kind: Policy
+metadata:
+  name: policy-endpoints
+spec:
+  rules:
+  - resource:
+      # Applied to all endpoints
+      kind: Endpoints
+    overlay:
+      subsets:
+      - addresses:
+        - ip: 192.168.10.171
+        ports:
+        - (name): *-connection
+          +(port): 80
+```
+##### Result
+```yaml
+apiVersion: v1
+kind: Endpoints
+metadata:
+  name: test-endpoint
+  labels:
+    label: test
+subsets:
+- addresses:
+  - ip: 192.168.10.171
+  ports:
+  - name: secure-connection
+    port: 80
+    protocol: TCP
+```
+
+In this example addition is successful because base resource has no port specified.
+**+()** syntax can be used only in dictionaries, because it requires a key for its work.
