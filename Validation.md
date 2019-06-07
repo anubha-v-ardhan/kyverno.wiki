@@ -32,7 +32,9 @@ spec :
   rules:
     # General description
     - resource:
-        kind: <supported_resource_type>
+        kinds:
+        - <some_kind>
+        - <other_kind>
         # Name is optional. By default validation policy is applicable to any resource of supported kind.
         name: <resource_name>
         # Selector is optional. By default validation policy is applicable to any resource of supported kind.
