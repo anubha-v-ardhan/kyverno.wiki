@@ -144,3 +144,56 @@ spec:
                   # The OR operator can combine the patterns with logical expressions and text patterns.
                   memory: "<9Gi|<8193Mi"
 ```
+
+### Checking that at least one element in array satisfies the pattern
+You can specify **^(key)** anchor to tell policy that at least one element in array must satisfy this pattern.
+
+##### Base
+```yaml
+apiVersion: v1
+kind: Endpoints
+metadata:
+  name: test-endpoint
+  labels:
+    label: test
+subsets:
+- addresses:
+  - ip: 192.168.10.171
+  ports:
+  - name: secure-connection
+    port: 443
+    protocol: TCP
+  - name: stream-connection
+    port: 80
+    protocol: UDP
+  - name: usual-connection
+    port: 8080
+    protocol: TCP
+```
+##### Pattern
+```yaml
+apiVersion: policy.nirmata.io/v1alpha1
+kind: Policy
+metadata:
+  name: policy-endpoints
+spec:
+  rules:
+  - resource:
+      # Applied to all endpoints
+      kinds:
+      - Endpoints
+    validation:
+      pattern:      
+        subsets:
+        - addresses:
+          - ip: 192.168.10.171
+          ports:
+          - (name): *-connection
+            ^(port): 80
+```
+
+This pattern is a bit complex, but it means next:
+* For all elements in ports whose name satisfies *-connection pattern
+* At least one element MUST have port 80.
+
+This syntax can be used only inside arrays for dictionary keys.
