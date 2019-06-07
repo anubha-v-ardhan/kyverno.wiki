@@ -188,12 +188,12 @@ spec:
         - addresses:
           - ip: 192.168.10.171
           ports:
-          - (name): *-connection
-            ^(port): 80
+          - ^(name): *-connection
+            port: 80
 ```
 
 This pattern is a bit complex, but it means next:
-* For all elements in ports whose name satisfies *-connection pattern
-* At least one element MUST have port 80.
+* Ports must have at least one element with name *-connection pattern
+* All other keys of this elements must pass validation due to the pattern
 
 This syntax can be used only inside arrays for dictionary keys.
