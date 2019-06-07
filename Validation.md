@@ -24,7 +24,7 @@ Next operators are supported:
 ### Definition
 
 ```yaml
-apiVersion : policy.nirmata.io/v1alpha1
+apiVersion : kyverno.io/v1alpha1
 kind : Policy
 metadata :
   name : example-policy
@@ -172,7 +172,7 @@ subsets:
 ```
 ##### Pattern
 ```yaml
-apiVersion: policy.nirmata.io/v1alpha1
+apiVersion: kyverno.io/v1alpha1
 kind: Policy
 metadata:
   name: policy-endpoints
