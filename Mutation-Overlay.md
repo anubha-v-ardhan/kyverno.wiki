@@ -278,7 +278,7 @@ subsets:
 ```
 In this example the object in list **ports** was merged by field **name**.
 
-### Add element if it does not exist
+#### Add element if it does not exist
 By default when we specify some key in overlay, the value that is stored by this key will be added to requested resource, if it does not exist in this resource, or it will replace already existing value.
 
 **+(key)** syntax allows to prevent replacing value in the target resource, if this key exists there:
