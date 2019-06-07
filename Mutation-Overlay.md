@@ -65,7 +65,8 @@ spec:
   rules:
   - resource:
       # Applied to all endpoints
-      kind : Endpoints
+      kinds:
+      - Endpoints
     mutate:
       overlay:
         metadata:
@@ -120,7 +121,8 @@ spec:
   rules:
   - resource:
       # Applied to all endpoints
-      kind : Endpoints
+      kinds:
+      - Endpoints
     mutate:
       overlay:
         subsets:
@@ -183,7 +185,8 @@ spec:
   rules:
   - resource:
       # Applied to all endpoints
-      kind : Endpoints
+      kinds:
+      - Endpoints
     patch:
       path: "/subsets/0"
       op: add
@@ -248,7 +251,8 @@ spec :
   rules:
   - resource:
       # Applied to all endpoints
-      kind : Endpoints
+      kinds:
+      - Endpoints
     mutate:
       overlay:
         subsets:
@@ -304,7 +308,8 @@ spec:
   rules:
   - resource:
       # Applied to all endpoints
-      kind: Endpoints
+      kinds:
+      - Endpoints
     overlay:
       subsets:
       - addresses:
@@ -357,7 +362,8 @@ spec:
   rules:
   - resource:
       # Applied to all endpoints
-      kind: Endpoints
+      kinds:
+      - Endpoints
     overlay:
       subsets:
       - addresses:
