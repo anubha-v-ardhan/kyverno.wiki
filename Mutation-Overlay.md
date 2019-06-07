@@ -92,7 +92,7 @@ subsets:
     port: 443
     protocol: TCP
 ```
-#### Working with lists
+### Working with lists
 The application of an overlay to the list without additional settings is pretty straightforward: the new items will be added to the list exсept of those that totally equal to existent items. The next example shows what will happen if you use overlay with lists on the definition with the same list:
 
 ##### Base
@@ -220,7 +220,7 @@ subsets:
     port: 80
     protocol: UDP
 ```
-#### Working with lists
+#### Working with anchors
 You can use overlays to merge objects inside lists using parentheses:
 
 ##### Base
