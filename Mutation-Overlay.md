@@ -35,10 +35,9 @@ The application of an overlay can lead to replacement or addition of some elemen
 
 The rules are more complicated when applying the overlay on the resource definition with the lists of objects. Basically, overlay will add the new object to existent or not existent list. **Overlay will not merge the object in list by default.** To merge such objects you should explicitly wrap this keys with parentheses, see examples for more details.
 
-### Examples
+#### Simple example
 
-#### Simple
-The simplest example shows how to add/replace the properties of an object. The requested resource is:
+It shows how to add/replace the properties of an object. The requested resource is:
 ```yaml
 apiVersion: v1
 kind: Endpoints
