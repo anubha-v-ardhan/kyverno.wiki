@@ -192,8 +192,6 @@ spec:
             port: 80
 ```
 
-This pattern is a bit complex, but it means next:
-* Ports must have at least one element with name *-connection pattern
+This pattern means next:
+* Array **ports** must have at least one element with name *-connection pattern
 * All other keys of this elements must pass validation due to the pattern
-
-This syntax can be used only inside arrays for dictionary keys.
