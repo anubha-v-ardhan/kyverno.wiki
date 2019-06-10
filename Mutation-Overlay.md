@@ -33,7 +33,7 @@ The application of an overlay can lead to replacement or addition of some elemen
 - If some field exists in base and in the overlay, its value should be replaced by value from the overlay.
 - If overlay contains the field which is not exists in the base, then this field will be added to result.
 
-The rules are more complicated when applying the overlay on the resource definition with the lists of objects. Basically, overlay will add the new object to existent or not existent list. **Overlay will not merge the object in list by default.** To merge such objects you should explicitly wrap this keys with parentheses, see examples for more details.
+The rules are more complicated when applying the overlay on the resource definition with the lists of objects. Basically, overlay will add the new object to existent or not existent list. **Overlay will not merge the object in list by default.** To merge such objects you should explicitly wrap this keys with parentheses, see **Working with anchors** and `examples` in repo for more details.
 
 #### Simple example
 
@@ -158,72 +158,10 @@ subsets:
 
 As we see, **overlay simply adds not existent list items to existent lists**.
 
-If you want to add some object to the list (that may be even inside a list), you should use the **patch** Policy feature instead of mutation overlays:
-##### Base
-```yaml
-apiVersion: v1
-kind: Endpoints
-metadata:
-  name: test-endpoint
-  labels:
-    label : test
-subsets:
-- addresses:
-  - ip: 192.168.10.171
-  ports:
-  - name: secure-connection
-    port: 443
-    protocol: TCP
-```
-##### Patch with addition
-```yaml
-apiVersion: policy.nirmata.io/v1alpha1
-kind: Policy
-metadata:
-  name: policy-endpoints
-spec:
-  rules:
-  - resource:
-      # Applied to all endpoints
-      kinds:
-      - Endpoints
-    patch:
-      path: "/subsets/0"
-      op: add
-      value:
-      - addresses:
-        - ip: 192.168.10.172
-        - ip: 192.168.10.173
-        ports:
-        - name: insecure-connection
-          port: 80
-          protocol: UDP
-```
-##### Result
-```yaml
-apiVersion: v1
-kind: Endpoints
-metadata:
-  name: test-endpoint
-  labels:
-    label: test
-subsets:
-- addresses:
-  - ip: 192.168.10.171
-  ports:
-  - name: secure-connection
-    port: 443
-    protocol: TCP
-- addresses:
-  - ip: 192.168.10.172
-  - ip: 192.168.10.173
-  ports:
-  - name: insecure-connection
-    port: 80
-    protocol: UDP
-```
+If you want to add some object to the list (that may be even inside a list), you should use the **Patches** instead of mutation overlays. To merge overlay with resource definition you should use **Anchors**.
+
 ### Working with anchors
-You can use overlays to merge objects inside lists using parentheses:
+You can use overlays to merge objects inside lists using anchors that marked with parentheses.
 
 ##### Base
 ```yaml
@@ -311,6 +249,9 @@ spec:
       kinds:
       - Endpoints
     overlay:
+      metadata:
+        labels:
+          +(label): test
       subsets:
       - addresses:
         - ip: 192.168.10.171
@@ -335,7 +276,7 @@ subsets:
     protocol: TCP
 ```
 
-Here port is not replaced, because it already exists in base resource.
+Here neither `label` nor `port` were not replaced, because they already exist in base resource.
 
 ##### Base
 ```yaml
@@ -365,6 +306,9 @@ spec:
       kinds:
       - Endpoints
     overlay:
+      metadata:
+        labels:
+          +(label2): test2
       subsets:
       - addresses:
         - ip: 192.168.10.171
@@ -389,5 +333,4 @@ subsets:
     protocol: TCP
 ```
 
-In this example addition is successful because base resource has no port specified.
-**+()** syntax can be used only in dictionaries, because it requires a key for its work.
+In this example `label2` is successfully added to the labels because the label with this name is not exists. And the `port` was added because base resource has no port specified.
