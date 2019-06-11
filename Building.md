@@ -34,4 +34,4 @@ Generate additional controller code before compiling the project:
 
 Then you can build the controller:
 
-`go build .`
+`make local`
