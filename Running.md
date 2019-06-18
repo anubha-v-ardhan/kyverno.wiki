@@ -8,6 +8,9 @@ To run controller using a kubeconfig you should prepare TLS key/certificate pair
 4. Run `scripts/deploy-controller.sh --service=localhost --serverIp=<server_IP>`, where `<server_IP>` is a server from the clipboard. This scripts will generate TLS certificate for webhook server and register this webhook in the cluster. Also it registers CustomResource `Policy`.
 5. Start the controller using the following command: `sudo kyverno --cert=certs/server.crt --key=certs/server-key.pem --kubeconfig=~/.kube/config`
 
+### Filter k8 kinds for evaluation
+Using the command line argument `filterKind` you can specify the kinds that are to be skipped by the admission webhook while evaluating a policy. This option can be used for dynamic resources like "Events", as they are generated often and can consume the log.
+`kyverno --filterKind "Event" --filterKind "TokenReview,ClusterRole"`
 
 ### Troubleshooting
 
