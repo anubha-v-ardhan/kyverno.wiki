@@ -43,7 +43,7 @@ kubectl describe pod some-pod
 |-
 | 3 || Resource creation || Normal || Policy || PolicyApplied || Policy applied successfully on the resource {resource_name}
 |-
-| 4 || Resource creation || Normal || Resource || PolicyApplied || Rule {rule_name} of Policy {policy_name} applied successfully
+| 4 || Resource creation || Normal || Resource || PolicyApplied || Rule []{rule_name} of Policy {policy_name} applied successfully
 |-
 | 5 || Resource creation || Warning || Policy || RequestBlocked || Failed to apply policy, blocked creation of resource {resource_name}. The following rules []{rule_name} failed to apply
 |-
