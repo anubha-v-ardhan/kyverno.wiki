@@ -1,7 +1,7 @@
 * **Policy Controller** (`/controller`) allows defining custom resources which can be used in your Kubernetes cluster
 * **WebHooks Server** (`/server`) implements connection between Kubernetes API server and **Mutation WebHook**
 * **Mutation WebHook** (`/webhooks`) allows applying Nirmata policies for validation and mutation of the certain types of resources (see the list below)
-* **Kube Client** (`/client`) allows other components to communicate with Kubernetes API server for resource management in a cluster.
+* **Client** (`/client`) allows other components to communicate with Kubernetes API server for resource management in a cluster.
   * Implemented dynamic client to work on unstructured/JSON resources instead of the typed versions. 
   * Supported resources are queried from the kube-apiserver to support new CRDs.(internal cache refresh yet to be implemented [#76][i76]).
   * Provides a mock client, which can be pre-loaded with resources and registered resources for unit testing.
