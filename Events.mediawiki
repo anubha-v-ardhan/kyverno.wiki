@@ -57,6 +57,5 @@ kubectl describe pod some-pod
 
 ```
 # To create an event:
-Message := msgBuilder(ID, args{}) 
-eventBuilder.Create(*Policy, TYPE, REASON, Message)
+event := NewEvent(rKind, rnamespace, rname, REASON, MSGID, args{})
 ```
