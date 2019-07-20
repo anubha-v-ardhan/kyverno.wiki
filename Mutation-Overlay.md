@@ -324,6 +324,7 @@ metadata:
   name: test-endpoint
   labels:
     label: test
+    label2: test2
 subsets:
 - addresses:
   - ip: 192.168.10.171
