@@ -1,4 +1,5 @@
-Policy Controller reconciles the state of policy resources.
+Policy Controller watches create/update/delete operations for Policy resource and reconciles the state.
+
 **Resource watches**:
 * Policy (cache resync time: 30 seconds)
 * Policy Violation (cache resync time: 30 seconds)
