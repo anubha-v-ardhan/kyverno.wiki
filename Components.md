@@ -1,4 +1,6 @@
-* **Policy Controller** (`/pkg/controller`) allows defining custom resources which can be used in your Kubernetes cluster
+* **Policy Controller** (`/pkg/policy`) manages Policy CR and applies policies on existing resources
+* **Policy Violation Controller** (`/pkg/policyviolation`) manages policy Violation CR and cleanup
+* **Namespace Controller** (`/pkg/policy`) watches Namespace resource and applied ```generate``` rules.
 * **WebHooks Server** (`/pkg/webhooks`) implements connection between Kubernetes API server and **Mutation/Violation WebHooks**
 * **Engine** (`/pkg/engine`) contains the core code for applying Nirmata policies for validation and mutation of the resources
 * **Dynamic Client** (`/pkg/dclient`) allows kyverno to communicate with Kubernetes API server for resource management in a cluster.
