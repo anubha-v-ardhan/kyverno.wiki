@@ -27,6 +27,9 @@ Policy Controller watches create/update/delete operations for Policy resource an
    * Update the violation count
    * Update the policy statistics 
 
+**Cache:**
+We store the ```resourceVersion``` of policy and resource for each application of policy and only apply if any one of them changes.
+
 # Policy statistics
 Mutation & Validation rules defined in Policy is applied for incoming api-requests at the webhook configuration endpoints and by the policy controller for existing resources, and Generation rules are applied by the Namespace controller. PolicyStatusAggregator exposes an interface PolicyStatusInterface that provides a function to send stats for each application.
 ```
@@ -36,7 +39,7 @@ type PolicyStatusInterface interface {
 ```
 Internally ```SendStat``` send data to a channel exposed by ```PolicyStatusAggregator```.
 On the receiving side of the channel, the aggregator implementation aggregates the information for each policy.
-The policy status sync reads this aggregated data for each policy to update the "Status" subresource.
+The policy status sync reads this aggregated data for each policy to update the ```status``` subresource.
 
 **Worker goroutines**: 1
 
