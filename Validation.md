@@ -18,7 +18,7 @@ Next wildcard operations are supported:
 
 #### Operators
 Next operators are supported:
-1. `<`, `>`, `>=`, `<=`, `!=` - relational operators
+1. `<`, `>`, `>=`, `<=`, `!` - relational operators
 2. `|` - logical operator
 3. For equality use no operator: `5 | 10` - this operator means that value can be 5 or 10.
 ### Definition
