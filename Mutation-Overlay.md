@@ -11,7 +11,7 @@ metadata:
   name: <policy-name>
 spec:
   rules:
-  - resource:
+  - resources:
       ...
     mutate:
       # The start of overlay definition
@@ -63,16 +63,17 @@ metadata:
   name: policy-endpoints
 spec:
   rules:
-  - resource:
-      # Applied to all endpoints
-      kinds:
-      - Endpoints
+  - name: "rule"
+    match: 
+      resources:
+        kinds:
+        - Endpoints
     mutate:
       overlay:
-        metadata:
+          metadata:
           labels:
-            label: test-replaced
-            label2: added
+              label: test-replaced
+              label2: added
 ```
 The result will be next:
 
@@ -119,10 +120,11 @@ metadata:
   name: policy-endpoints
 spec:
   rules:
-  - resource:
-      # Applied to all endpoints
-      kinds:
-      - Endpoints
+  - name: "rule"
+    match:
+      resources:
+        kinds:
+        - Endpoints
     mutate:
       overlay:
         subsets:
@@ -187,10 +189,11 @@ metadata :
   name : policy-endpoints
 spec :
   rules:
-  - resource:
-      # Applied to all endpoints
-      kinds:
-      - Endpoints
+  - name: "rule"
+    match:
+      resources:
+        kinds:
+        - Endpoints
     mutate:
       overlay:
         subsets:
@@ -244,10 +247,11 @@ metadata:
   name: policy-endpoints
 spec:
   rules:
-  - resource:
-      # Applied to all endpoints
-      kinds:
-      - Endpoints
+  - name: "rule"
+    match:
+      resources:
+        kinds:
+        - Endpoints
     overlay:
       metadata:
         labels:
@@ -301,10 +305,11 @@ metadata:
   name: policy-endpoints
 spec:
   rules:
-  - resource:
-      # Applied to all endpoints
-      kinds:
-      - Endpoints
+  - name: "rule 1"
+    match:
+      resources:
+        kinds:
+        - Endpoints
     overlay:
       metadata:
         labels:
