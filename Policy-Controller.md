@@ -1,3 +1,4 @@
+# Policy Controller
 Policy Controller watches create/update/delete operations for Policy resource and reconciles the state.
 
 **Resource watches**:
@@ -19,6 +20,8 @@ Policy Controller watches create/update/delete operations for Policy resource an
 * **Policy Status:** 
    * Update the violation count
    * Update the policy statistics 
+
+# Policy statistics
 ```
   status:
     averageGenerationRulesExecutionTime: 42.822167ms
