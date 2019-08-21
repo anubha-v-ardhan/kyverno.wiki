@@ -32,6 +32,8 @@ Generate additional controller code before compiling the project:
 
 `scripts/update-codegen.sh`
 
+The above script overwrites `pkg/client/listers/kyverno/v1alpha1/expansion_generated.go` as recreates the files, the `expansion_generated.go` contains helper functions as an expansion to the lister interface. Do copy them from the repo.
+
 Then you can build the controller:
 
 `make local`
