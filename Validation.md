@@ -30,16 +30,28 @@ metadata :
   name : example-policy
 spec :
   rules:
-    # General description
-    - resource:
-        kinds:
-        - <some_kind>
-        - <other_kind>
-        # Name is optional. By default validation policy is applicable to any resource of supported kind.
-        name: <resource_name>
-        # Selector is optional. By default validation policy is applicable to any resource of supported kind.
-        selector: <resources_selector>
-
+  # General description
+  - name: "<rule name>"
+      match: # resources that are to be included
+        resources:
+          kinds: # Required, list of kinds
+          - <some_kind>
+          - <other_kind>
+          name: <resource_name> # Optional, supports wildcards
+          namespaces: # Optional, list of namespaces
+          - <namespace>  
+          - <namespace>  
+          selector: <resources_selector> # Optional
+      exclude: # resources that need to be excludes
+        resources:
+          kinds: # Required, list of kinds
+          - <some_kind>
+          - <other_kind>
+          name: <resource_name> # Optional, supports wildcards
+          namespaces: # Optional, list of namespaces
+          - <namespace>  
+          - <namespace>  
+          selector: <resources_selector> # Optional
       # The simplest condition which checks label "app"
       validate:
         # Message is optional. The controller should show well-readable message by default.
@@ -54,9 +66,11 @@ spec :
               app: ?
            
     # Check some Deployment properties + check whether the containers with "latest" version have imagePullPolicy: "Always".
-    - resource:
-        # Matched for all deployments
-        kind: Deployment
+    - name: "image pull policy check"
+      match: 
+        resources:
+          kinds:
+          - Deployment  # Matched for all deployments
       # The main fields of objects inside lists, which will be checked for neighboring and child fields.
       # If these fields doesn't set, every object field considered main: if the current example doesn't contain    
       validate:
@@ -101,8 +115,11 @@ spec:
                 path: "https://private.registry.io*|https://another-private.registry.io*"
                
     # 2. Check whether probe intervals are greater than 10s
-    - resource:
-        kind: Pod
+    - name: "check probe intervals"
+      match:
+        resources:
+          kinds:
+          - Pod
       validate:
         pattern:
           containers:
@@ -112,8 +129,11 @@ spec:
               periodSeconds: >10
      
     # 3. Disallow hostPath in volumes
-    - resource:
-        kind: Pod
+    - name: "disallow hostPath in volumes"
+      match:
+        resources:
+          kinds:
+          - Pod
       validate:
         pattern:
           volumes:
@@ -121,8 +141,11 @@ spec:
             hostPath: null
            
     # 4. Disallow nodePort is services
-    - resource:
-        kind: Service
+    - name: "disallow nodePort in services"
+      match:
+        resources:
+          kinds:
+          - Service
       validate:
         pattern:
           spec:
@@ -131,8 +154,11 @@ spec:
               nodePort: null
              
     # 5. Disallow memory resource requests > 8Gi
-    - resource:
-        kind: Pod
+    - name: "diallow memory resource requests"
+      match:
+        resources:
+          kinds:
+          - Pod
       validate:
         pattern:
           spec:
@@ -178,10 +204,11 @@ metadata:
   name: policy-endpoints
 spec:
   rules:
-  - resource:
-      # Applied to all endpoints
-      kinds:
-      - Endpoints
+  - name: "rule"
+    match:
+      resources:
+        kinds:
+        - Endpoint
     validation:
       pattern:      
         subsets:
