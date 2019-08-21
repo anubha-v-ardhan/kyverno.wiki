@@ -22,8 +22,8 @@ metadata:
 spec:
   rules:
     - name: <string>
-      resource:
-        kind: Namespace
+      resources:
+        kinds: Namespace
       generate:
       - kind: string
         name: string
@@ -56,8 +56,8 @@ metadata:
 spec:
   rules:
   - name: "Generators for all namespaces"
-    resource:
-      kind: Namespace
+    resources:
+      kinds: Namespace
     generate:
     - kind: ConfigMap
       name: generated-config-map
