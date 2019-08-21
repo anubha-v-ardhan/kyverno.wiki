@@ -1,3 +1,7 @@
+== Event Generator ==
+Provides a queuing mechanism to generate an event on a resource. We apply the policy on the request to CREATE a new resource, as the resource is not persisted yet we re-queue the request and retry to create Event resource.
+
+
 Events will be created with the changes(update/create/remove) of resources / policies. Adding events helps to keep track of actions happens in the cluster. Events are displayed in both policy and resource. User can watch events using:
 ```bash
 kubectl describe policy some-policy
