@@ -5,7 +5,8 @@ Policy Controller reconciles the state of policy resources.
 * MutatingWebhookConfiguration (cache resync time: 30 seconds)
 
 **Worker goroutines**: 1
-Sync Operations:
+
+**Sync Operations:**
 * **Policy Deleted:**:
    * Remove policy aggregation record from statistics aggregator
    * Check if webhookconfiguration needs to be removed. If there are not policies with mutation and validation rules then we don't need a webhookconfiguration.
