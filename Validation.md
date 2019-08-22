@@ -1,14 +1,14 @@
 ### About
 
-Policy validation block is designed for validation of new (and possibly existing) resources in Kubernetes cluster. `kyverno` uses [Validating Webhook](https://kubernetes.io/docs/reference/access-authn-authz/extensible-admission-controllers/#configure-admission-webhooks-on-the-fly) to allow or deny resource creation (and possibly resource changing).
+Policy validation block is designed for validation of new (and possibly existing) resources in Kubernetes cluster. `kyverno` uses [Admission Webhook](https://kubernetes.io/docs/reference/access-authn-authz/extensible-admission-controllers/#configure-admission-webhooks-on-the-fly) to allow or deny resource creation (and possibly resource changing).
 
-The main idea is in the usage of patterns for requested resource. If the resource which is created (or, possibly, changed) in the cluster have supported Kind and matches the pattern, its creation (or changing) is allowed, otherwise - denied.
+The main idea is in the usage of patterns for the requested resource. If the resource which is created (or, possibly, changed) in the cluster have supported Kind and matches the pattern, its creation (or changing) is allowed, otherwise - denied. `anyPattern` is used to support multiple patterns, when defined, the validate rule passes if at least one pattern satisfies. Either `pattern` or `anyPattern` is allowed in a validate rule, they cannot be declared in the same rule.
 
 ### Principles
-1. Validation checks only fields that explicitly defined, any undefined field is treated as wildcard *. This is the common rule for every part of the policy except of Kind in the policy description: the list of supported resources controlled by the policies is declared in kyverno speification.
-2. What is defined in "validate" should exist in the requested resource. If some field is described in "validate" with any value (except *, which is useless), and it is not contained in requested resource, the validation will fail.
+1. Validation checks only fields that explicitly defined, any undefined field is treated as wildcard *. This is the common rule for every part of the policy except Kind in the policy description: the list of supported resources controlled by the policies is declared in kyverno speification.
+2. What is defined in "validate" should exist in the requested resource. If some field is described in "validate" with any value (except *, which is useless), and it is not contained in the requested resource, the validation will fail.
 3. The validation of siblings is performed only when one of the fields is matching his value in "validate". Use parentheses property to explicitly define the main field for which siblings and children will be checked.
-4. The validation of children fields is performed only if parent object matches the condition.
+4. The validation of children fields is performed only if the parent object matches the condition.
 
 ### Supported patterns
 #### Wildcards
@@ -72,7 +72,7 @@ spec :
           kinds:
           - Deployment  # Matched for all deployments
       # The main fields of objects inside lists, which will be checked for neighboring and child fields.
-      # If these fields doesn't set, every object field considered main: if the current example doesn't contain    
+      # If these fields don't set, every object field considered main: if the current example doesn't contain    
       validate:
         pattern:
           spec:
@@ -81,7 +81,7 @@ spec :
             template:
               spec:
                 containers:
-                # Any field value in parentheses is an anchor and is used as the "if" block for all expressions in clild tree
+                # Any field value in parentheses is an anchor and is used as the "if" block for all expressions in child tree
                 # The next expression means, that the policy expects images with "latest" version in the list of containers
                 - (image): "*:latest"
                   # This expression means that the image with "latest" version should have "Always" value in imagePullPolicy field
@@ -166,7 +166,7 @@ spec:
             - (name): *
               resources:
                 requests:
-                  # If the value contains logical operator, the integer after it will be checked. Not numeric characters will be a part of pattern.
+                  # If the value contains a logical operator, the integer after it will be checked. Not numeric characters will be a part of pattern.
                   # The OR operator can combine the patterns with logical expressions and text patterns.
                   memory: "<9Gi|<8193Mi"
 ```
@@ -218,7 +218,37 @@ spec:
           - ^(name): *-connection
             port: 80
 ```
+### Allow OR across overlay pattern
 
+```yaml
+apiVersion: kyverno.io/v1alpha1
+kind: Policy
+metadata:
+  name: check-container-security-context
+spec:
+  rules:
+  - name: check-root-user
+    exclude:
+      resources:
+        namespaces: 
+        - kube-system
+    match:
+      resources:
+        kinds:
+        - Pod
+    validate:
+      message: "Root user is not allowed. Set runAsNonRoot to true."
+      # anyPattern checks if at least one pattern is satisfied
+      anyPattern:
+        - spec:
+            securityContext:
+              runAsNonRoot: true
+        - spec:
+            containers:
+            - name: "*"
+              securityContext:
+                runAsNonRoot: true
+```
 This pattern means next:
 * Array **ports** must have at least one element with name *-connection pattern
 * All other keys of this elements must pass validation due to the pattern
