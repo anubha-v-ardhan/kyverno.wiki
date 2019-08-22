@@ -1,5 +1,5 @@
 ### Purpose
-Mutating Webhook receives Admission Request from Kubernetes. This request contains resource to be mutated. This webhook tries to mutate the resource due to the policy. If path to item for mutation, that is mentioned in policy, does not exist, webhook disallows resource creation.
+Mutating Webhook receives Admission Request from Kubernetes. This request contains the resource to be mutated/validate. This webhook is used to mutate as well as validate the resource, as prior to Kubernetes 1.15 (major release), [kubectl scale command would fail with validating webhook](https://github.com/nirmata/kyverno/issues/253). The Kyverno controller process mutate rule first then validate rule, the webhook disallows resource creation if any of the rules fail.
 
 ### Description
 Policy has several ways to mutate the resource:
