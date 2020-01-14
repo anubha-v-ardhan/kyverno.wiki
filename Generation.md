@@ -1,83 +1,37 @@
 ### About
-Policy has `generate` block. It can be used for resource generation in new namespace after it has been created.
+The policy rule has `generate` block. It can be used for resource generation after the trigger resource has been created.
 
 Scenario:
-1. Namespace creation has started.
-2. Kubernetes call Admission Webhooks for new namespace.
-3. After mutations are applied and validations are passed, generation begins.
-4. All the resources described in `generate` block will be created in new namespace.
+1. Trigger resource CREATE request.
+2. Kubernetes Admission Controle forwards the request to the Kyverno Admission Webhooks.
+3. Identify the policies with `generate` operation that apply to this resource.
+4. Create a `GenerateRequest` resource with resource and policy identifiers. UserInfo of the api-request is also stored in the resource.
+5. `GenerateRequest` is watched by the [Generate-Policy Controller](https://github.com/nirmata/kyverno/wiki/Generate-Policy-controller) that applies the `generate` rules to create the resources specified in the policy. The state of the `GenerateRequest` status is updated to indicate the failure/success of the policy applied to the resource.
 
-The list of supported resources for genereation:
-* ConfigMap
-* Secret
-
-Generation will work only for namespaces. If kind differs from namespace, `generate` block is skipped
-
-### Definition
-```yaml
-apiVersion: policy.nirmata.io/v1alpha1
-kind: Policy
-metadata:
-  name: policy-v2
-spec:
-  rules:
-    - name: <string>
-      resources:
-        kinds: Namespace
-      generate:
-      - kind: string
-        name: string
-        copyFrom:
-          namespace: string
-          name: string
-        data: map[string]string
-        labels: map[string]string
-```
+If the resource is updated policy is re-evaluated on the resource. (Only supported for `Namespace` resource, support for other resources to be added in future)
 
 ### Example
-ConfigMap template in default namespace:
+Generate default Networkpolicy on Namespace creation:
 ```yaml
-apiVersion: v1 
-kind: ConfigMap 
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
 metadata:
-  name: example-configmap 
-data:
-  database: mongodb
-  database_uri: mongodb://localhost:27017
-  keys: 771 | 42
-```
-
-Policy that generates ConfigMap for new namespaces:
-```yaml
-apiVersion: policy.nirmata.io/v1alpha1
-kind: Policy
-metadata:
-  name: policy-v2
+  name: add-networkpolicy
 spec:
   rules:
-  - name: "Generators for all namespaces"
-    resources:
-      kinds: Namespace
-    generate:
-    - kind: ConfigMap
-      name: generated-config-map
-      copyFrom:
-          namespace: default
-          name: example-configmap 
+  - name: default-deny-ingress
+    match:
+      resources: 
+        kinds:
+        - Namespace
+        name: "*"
+    generate: 
+      kind: NetworkPolicy
+      name: default-deny-ingress
+      namespace: "{{request.object.metadata.name}}"
       data:
-        keys: 100 | 200
-```
-
-New namespace is created with name `sample-namespace`
-Generated ConfigMap:
-```yaml
-apiVersion: v1 
-kind: ConfigMap 
-metadata:
-  name: generated-config-map
-  namespace: sample-namespace
-data:
-  database: mongodb
-  database_uri: mongodb://localhost:27017
-  keys: 100 | 200
-```
+        spec:
+          # select all pods in the namespace
+          podSelector: {}
+          policyTypes: 
+          - Ingress```
