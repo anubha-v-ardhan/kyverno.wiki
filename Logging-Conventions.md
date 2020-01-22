@@ -1,4 +1,4 @@
-We use (glog)[https://godoc.org/github.com/golang/glog] for leveled logging. The following convention are to be followed for glog levels.
+We use [glog](https://godoc.org/github.com/golang/glog) for leveled logging. The following convention are to be followed for glog levels.
 
 * glog.Errorf() - Always an Error. Stops the flow of application
 * glog.Warningf() - Unexpected, but not error and application flow can continue
