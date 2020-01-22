@@ -1,6 +1,7 @@
-The following convention is to be followed for glog levels.
+We use (glog)[https://godoc.org/github.com/golang/glog] for leveled logging. The following convention are to be followed for glog levels.
+
 * glog.Errorf() - Always an Error. Stops the flow of application
-* glog.Warningf() - Unexpected, but not error and application can continue
+* glog.Warningf() - Unexpected, but not error and application flow can continue
 * glog.Infof() has multiple levels:
   * glog.V(0) - Important messages. ALWAYS visible to operator: phases of loading, notification about starting/ending of big peace of work. Examples:
     * log with notification about the policy controller is created
