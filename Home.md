@@ -1,8 +1,6 @@
-# Kyverno Dev Wiki
+# Kyverno Development Wiki
 
 Welcome to the Kyverno Dev wiki!
-## Contents:
-# Kyverno Development Wiki
 
 The wiki is maintained and used by the Kyverno development team. For user documentation please see https://github.com/nirmata/kube-policy/blob/master/documentation.
 
