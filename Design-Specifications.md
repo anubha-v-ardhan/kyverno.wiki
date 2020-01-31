@@ -12,4 +12,4 @@
 * [Admission Webhooks](https://github.com/nirmata/kube-policy/wiki/Admission-Webhooks)
     * [Mutating Webhook](https://github.com/nirmata/kube-policy/wiki/Mutating-Webhook)
     * Validating Webhook
-* [Auto-generated rule](https://github.com/nirmata/kyverno/wiki/Auto-generating-rule-for-pod-controllers)
+* [Auto generating rule for pod controllers](https://github.com/nirmata/kyverno/wiki/Auto-generating-rule-for-pod-controllers)
