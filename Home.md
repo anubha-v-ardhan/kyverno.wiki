@@ -14,4 +14,5 @@ We follow the [Fork & Pull workflow](https://reflectoring.io/github-fork-and-pul
 * [Code Quality](https://github.com/nirmata/kyverno/wiki/Code-Quality)
 * [Testing Policies](https://github.com/nirmata/kyverno/wiki/Testing-Policies)
 * [Logging Conventions](https://github.com/nirmata/kyverno/wiki/Logging-Conventions)
+* [Contributing Guidelines](https://github.com/nirmata/kyverno/wiki/Contributing-to-Kyverno)
 
