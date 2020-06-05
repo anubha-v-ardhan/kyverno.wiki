@@ -21,7 +21,7 @@ Reviewers should leave a "LGTM" comment once they are satisfied with the patch.
 If the patch was submitted by a maintainer with write access, the pull request
 should be merged by the submitter after review.
 
-## Generate Kyverno resources before creating any PR (Only needed if you made changes in defination)
+## Generate Kyverno resources before creating any PR (Only needed if you made any changes in defination)
 
 ```
 # Create kyverno resource `definitions/install.yaml` , `definitions/install_debug.yaml` and `charts/kyverno/crds/crds.yaml`` 
