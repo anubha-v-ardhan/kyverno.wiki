@@ -25,3 +25,4 @@ Manages the application of ```generate``` rules on resources.
      * If the resource has been deleted, then remove the `GenerateRequest` resource.
   * `GenerateRequest.Status.State==Failed`
      * If the resource `creationTimeStamp` is greater than `2` minutes then remove the `GenerateRequest` resource. 
+  * if policy has synchronize `true` then delete all generated resource or else skip the process
