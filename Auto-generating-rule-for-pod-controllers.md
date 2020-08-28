@@ -1,6 +1,6 @@
 **The decision whether to generate rule on pod controllers (in mutation webhook):**
 Based on the annotation `pod-policies.kyverno.io/autogen-controllers` of a cluster policy:
-- If it is empty, Kyverno sets the default value to `DaemonSet,Deployment,Job,StatefulSet` and generate an additional rule on these pod controllers
+- If it is empty, Kyverno sets the default value to `DaemonSet,Deployment,Job,StatefulSet,CronJob` and generate additional rules on these pod controllers
 - If the user set to all, check the fields `name` and `labelSelector` in the resource description,
   - if any of them exists, skip generating the rule on pod controllers as the filter may not be applicable
   - if both not exist, generate an additional rule on all pod controllers
