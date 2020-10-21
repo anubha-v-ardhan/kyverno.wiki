@@ -15,5 +15,4 @@ We follow the [Fork & Pull workflow](https://reflectoring.io/github-fork-and-pul
 * [Testing Policies](https://github.com/nirmata/kyverno/wiki/Testing-Policies)
 * [Logging Conventions](https://github.com/nirmata/kyverno/wiki/Logging-Conventions)
 * [Profiling-Kyverno-on-Kubernetes](https://github.com/nirmata/kyverno/wiki/Profiling-Kyverno-on-Kubernetes)
-* [Contributing Guidelines](https://github.com/nirmata/kyverno/wiki/Contributing-to-Kyverno)
 * [Generate a Release](https://github.com/nirmata/kyverno/wiki/Generate-a-Release)
