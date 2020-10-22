@@ -1,5 +1,3 @@
-# Updating Manifests
-
 Here are the steps to update the installation YAML files and Helm chart:
 
 ## YAMLs
