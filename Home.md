@@ -9,6 +9,7 @@ We follow the [Fork & Pull workflow](https://reflectoring.io/github-fork-and-pul
 * [Component Definitions](https://github.com/nirmata/kube-policy/wiki/Components)
 * [Design Specifications](https://github.com/nirmata/kube-policy/wiki/Design-Specifications)
 * [Building Code](https://github.com/nirmata/kube-policy/wiki/Building)
+* [Updating Manifests](https://github.com/nirmata/kube-policy/wiki/Updating-Manifests)
 * [Running Kyverno](https://github.com/nirmata/kube-policy/wiki/Running)
 * [Continuous Integration](https://github.com/nirmata/kyverno/wiki/Continuous-Integration)
 * [Code Quality](https://github.com/nirmata/kyverno/wiki/Code-Quality)
