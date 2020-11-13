@@ -13,3 +13,4 @@
     * [Mutating Webhook](https://github.com/nirmata/kube-policy/wiki/Mutating-Webhook)
     * Validating Webhook
 * [Auto generating rules for pod controllers](https://github.com/nirmata/kyverno/wiki/Auto-generating-rule-for-pod-controllers)
+* [Custom Policy Validations](https://github.com/kyverno/kyverno/wiki/Policy-Validations)
