@@ -1,4 +1,4 @@
-Custom policy [validation](https://github.com/kyverno/kyverno/blob/main/pkg/policy/validate.go) checks upon policy update:
+After v1.3.0, Kyverno policies are validated through OpenAPISchema. In addition, Kyverno performs the following custom policy [validation](https://github.com/kyverno/kyverno/blob/main/pkg/policy/validate.go) checks upon policy update (in webhook):
 
 - rule names are unique across a policy
 
