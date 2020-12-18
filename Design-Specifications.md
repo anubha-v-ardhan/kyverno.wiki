@@ -6,7 +6,7 @@
     * [Generation](https://github.com/nirmata/kube-policy/wiki/Generation)
 * [Policy Engine](https://github.com/nirmata/kube-policy/wiki/Policy-Engine)
 * [Policy Controller](https://github.com/nirmata/kube-policy/wiki/Policy-Controller)
-* [Policy Violation Controller](https://github.com/nirmata/kyverno/wiki/Policy-Violation-Controller)
+* [Policy Report Controller](https://hackmd.io/rCav-hkuQ0yOCzzdnRivYQ?view)
 * [Generate-Policy Controller](https://github.com/nirmata/kyverno/wiki/Generate-Policy-controller)
 * [Event Generator](https://github.com/nirmata/kyverno/wiki/Event-Controller)
 * [Admission Webhooks](https://github.com/nirmata/kube-policy/wiki/Admission-Webhooks)
