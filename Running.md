@@ -12,7 +12,7 @@ The `resourceFilters` and `excludeGroupRole` are configurable through `kyverno/i
 
 `filterK8sResources` can be used to specify the kind/namespace/name that is to be skipped by the admission webhook while evaluating a policy. This option can be used for dynamic resources like "Events", as they are generated often and can consume the log.
 
-This can also be done via the command line argument `filterK8sResources`, i.e.,
+**[Deprecated]** This can also be done via the command line argument `filterK8sResources`, i.e.,
 ```
 --filterK8sResources="[Event,*,*][*,kube-system,*][*,kube-public,*][*,kube-node-lease,*][Node,*,*][APIService,*,*][TokenReview,*,*][SubjectAccessReview,*,*][*,kyverno,*]"
 ```
