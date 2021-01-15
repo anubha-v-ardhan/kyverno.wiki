@@ -2,7 +2,7 @@
 
 To run the controller using a kubeconfig you should prepare TLS key/certificate pair for webhook, which will run on localhost, and explicitly provide these files with kubeconfig to the controller.
 
-1. Run `scripts/deploy-controller.sh --serverIP=<server_IP>`, the `<server_IP>` is where Kyverno is running. This script will generate TLS certificate for the webhook server and register the webhook configurations in the cluster. Also, it registers CustomResourceDefitions used in Kyverno.
+1. Run `scripts/deploy-controller.sh --serverIp=<server_IP>`, the `<server_IP>` is where Kyverno is running. This script will generate TLS certificate for the webhook server and register the webhook configurations in the cluster. Also, it registers CustomResourceDefitions used in Kyverno.
 2. Start the controller using the following command: 
 ```
 go run ./cmd/kyverno/main.go --kubeconfig ~/.kube/config --serverIP=<server_IP:server_port>
