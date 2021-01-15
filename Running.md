@@ -1,13 +1,21 @@
 ## Running in a development environment
 
-To run controller using a kubeconfig you should prepare TLS key/certificate pair for webhook, which will run on localhost and explicitly provide these files with kubeconfig to the controller.
+To run the controller using a kubeconfig you should prepare TLS key/certificate pair for webhook, which will run on localhost, and explicitly provide these files with kubeconfig to the controller.
 
-1. Run `scripts/deploy-controller.sh --service=localhost --serverIp=<server_IP>`, where `<server_IP>` is a server from the clipboard. This scripts will generate TLS certificate for webhook server and register this webhook in the cluster. Also it registers CustomResource `Policy`.
-2. Start the controller using the following command: `sudo kyverno --kubeconfig=~/.kube/config --serverIP=<server_IP>`.
+1. Run `scripts/deploy-controller.sh --serverIp=<server_IP>`, the `<server_IP>` is where Kyverno is running. This script will generate TLS certificate for the webhook server and register the webhook configurations in the cluster. Also, it registers CustomResourceDefitions used in Kyverno.
+2. Start the controller using the following command: `go run ./cmd/kyverno/main.go --kubeconfig ~/.kube/config --serverIP=<server_IP:server_port>`.
 
-### Filter k8 kinds for evaluation
-Using the command line argument `filterKind` you can specify the kinds that are to be skipped by the admission webhook while evaluating a policy. This option can be used for dynamic resources like "Events", as they are generated often and can consume the log.
-`kyverno --filterKind "Event" --filterKind "TokenReview,ClusterRole"`
+Note: once the certificate is created with `serverIp`, you don't need to re-run the script when restarting Kyverno.
+
+### Filter k8s resources for evaluation
+The `resourceFilters` and `excludeGroupRole` are configurable through `kyverno/init-config` ConfigMap.
+
+`filterK8sResources` can be used to specify the kind/namespace/name that is to be skipped by the admission webhook while evaluating a policy. This option can be used for dynamic resources like "Events", as they are generated often and can consume the log.
+
+This can also be done via the command line argument `filterK8sResources`, i.e.,
+```
+--filterK8sResources="[Event,*,*][*,kube-system,*][*,kube-public,*][*,kube-node-lease,*][Node,*,*][APIService,*,*][TokenReview,*,*][SubjectAccessReview,*,*][*,kyverno,*]"
+```
 
 ### Troubleshooting
 
@@ -15,8 +23,8 @@ Using the command line argument `filterKind` you can specify the kinds that are 
 
 _This issue is always actual for now._
 
-If the kyverno image is in private repo, you should probably see **ImagePullBackOff** as a STATUS of controller's pod. That's because cluster lacks credentials for this repo. To add credentials to the cluster, do the next steps:
-1. Delete previous installation:
+If the kyverno image is in a private repo, you should probably see **ImagePullBackOff** as a STATUS of the controller's pod. That's because the cluster lacks credentials for this repo. To add credentials to the cluster, do the next steps:
+1. Delete the previous installation:
 
     `kubectl delete -f definitions/install.yaml`
 
