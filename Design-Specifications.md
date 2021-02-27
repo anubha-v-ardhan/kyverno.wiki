@@ -14,3 +14,5 @@
     * Validating Webhook
 * [Auto generating rules for pod controllers](https://github.com/nirmata/kyverno/wiki/Auto-generating-rule-for-pod-controllers)
 * [Custom Policy Validations](https://github.com/kyverno/kyverno/wiki/Policy-Validations)
+* [Kyverno CLI]
+    * [Namespace Selector](https://github.com/kyverno/kyverno/wiki/Namespace-Selector)
