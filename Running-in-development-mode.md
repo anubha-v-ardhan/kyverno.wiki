@@ -1,12 +1,23 @@
 ## Running in a development environment
 
-To run the controller using a kubeconfig you should prepare TLS key/certificate pair for webhook, which will run on localhost, and explicitly provide these files with kubeconfig to the controller.
+To run the controller using a kubeconfig you should prepare TLS key/certificate pair for webhook, which will run on localhost, and explicitly provide these files with kubeconfig to the controller. There are two steps to this:
 
-1. Run `scripts/deploy-controller.sh --serverIp=<server_IP>`, the `<server_IP>` is where Kyverno is running. This script will generate TLS certificate for the webhook server and register the webhook configurations in the cluster. Also, it registers CustomResourceDefitions used in Kyverno.
+#### Step 1: Finding the Server IP
+Before running the scripts and starting the controller you will need the `server_ip` where Kyverno will be running. This is the same as the IP of your host which you can find based on your OS:
+
+
+##### For Ubuntu 
+Simply run `hostname -I | cut -d' ' -f1` in your terminal and you should see the `server_ip` to use when running Kyverno locally.
+
+
+#### Step 2: Running Kyverno
+
+1. Run `sudo scripts/deploy-controller.sh --serverIp=<server_IP>`. This script will generate TLS certificate for the webhook server and register the webhook configurations in the cluster. Also, it registers CustomResourceDefitions used in Kyverno.
 2. Start the controller using the following command: 
 ```
-go run ./cmd/kyverno/main.go --kubeconfig ~/.kube/config --serverIP=<server_IP:server_port>
+go run ./cmd/kyverno/main.go --kubeconfig ~/.kube/config --serverIP=<server_IP>:<server_port>
 ```
+You can use any free port for `<server_porrt>`. If you aren't sure which port is free try typing a random four digit number :P 
 
 Note: once the certificate is created with `serverIP`, you don't need to re-run the script when restarting Kyverno.
 
