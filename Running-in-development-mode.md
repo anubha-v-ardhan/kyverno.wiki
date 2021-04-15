@@ -17,7 +17,7 @@ Simply run `hostname -I | cut -d' ' -f1` in your terminal and you should see the
 ```
 go run ./cmd/kyverno/main.go --kubeconfig ~/.kube/config --serverIP=<server_IP>:<server_port>
 ```
-You can use any free port for `<server_porrt>`. If you aren't sure which port is free try typing a random four digit number :P 
+You can use any free port for `<server_port>`. If you aren't sure which port is free try typing a random four digit number :P 
 
 Note: once the certificate is created with `serverIP`, you don't need to re-run the script when restarting Kyverno.
 
