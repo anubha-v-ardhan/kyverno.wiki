@@ -14,7 +14,7 @@ Follow these steps to generate a release:
 
 On the `main` branch, run:
 - `helm package ./charts/kyverno`, this will generate file `kyverno-<version>.tgz`
-- create a copy of [index.yaml](https://github.com/kyverno/kyverno/blob/gh-pages/index.yaml), add it to the current main branch
+- create a copy of [index.yaml](https://raw.githubusercontent.com/kyverno/kyverno/gh-pages/index.yaml), add it to the current main branch
 - `helm repo index --url https://kyverno.github.io/kyverno/ ./ --merge index.yaml`, this will merge new index to index.yaml
 
 Finally, add `kyverno-<version>.tgz` and `index.yaml` to branch `gh-page`, then push to upstream.
