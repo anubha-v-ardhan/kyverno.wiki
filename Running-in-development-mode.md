@@ -21,6 +21,14 @@ You can use any free port for `<server_port>`. If you aren't sure which port is 
 
 Note: once the certificate is created with `serverIP`, you don't need to re-run the script when restarting Kyverno.
 
+### Regenrating YAMLs
+If you make changes to any of the CRD structs you need to run the following commands to regenerate the YAML files:
+```
+make customize-crd
+make kyverno-crd 
+```
+Running `sudo scripts/deploy-controller-debug.sh --serverIp=<server_IP>` would apply these changed YAML files.
+
 ### Filter k8s resources for evaluation
 The `resourceFilters` and `excludeGroupRole` are configurable through `kyverno/init-config` ConfigMap.
 
