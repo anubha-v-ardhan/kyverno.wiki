@@ -24,7 +24,7 @@ Note: once the certificate is created with `serverIP`, you don't need to re-run 
 ### Regenrating YAMLs
 If you make changes to any of the CRD structs you need to run the following commands to regenerate the YAML files:
 ```
-make customize-crd
+make kustomize-crd
 make kyverno-crd 
 ```
 Running `sudo scripts/deploy-controller-debug.sh --serverIp=<server_IP>` would apply these changed YAML files.
