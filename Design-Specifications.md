@@ -16,4 +16,4 @@
 * [Custom Policy Validations](https://github.com/kyverno/kyverno/wiki/Policy-Validations)
 * Kyverno CLI
     * [Namespace Selector](https://github.com/kyverno/kyverno/wiki/Namespace-Selector)
-    * [`apply` command](https://github.com/kyverno/kyverno/wiki/%60apply%60-Command)
+    * [`apply` Command](https://github.com/kyverno/kyverno/wiki/%60apply%60-Command)
