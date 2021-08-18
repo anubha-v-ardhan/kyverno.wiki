@@ -1,5 +1,12 @@
 ## Enable profiling
-To profile Kyverno application running inside a Kubernetes pod, set `--profile` flag to `true` in [install.yaml](https://github.com/nirmata/kyverno/blob/master/definitions/install.yaml).
+To profile Kyverno application running inside a Kubernetes pod, set `--profile` flag to `true` in [install.yaml](https://github.com/nirmata/kyverno/blob/master/definitions/install.yaml). The default profiling port is 6060, and it can be configured via `profile-port`.
+
+```
+  -profile
+        Set this flag to 'true', to enable profiling.
+  -profile-port string
+        Enable profiling at given port, defaults to 6060. (default "6060")
+```
 
 ## Expose the endpoint at the local port
 You can get at the application in the pod by port forwarding with kubectl, for example:
