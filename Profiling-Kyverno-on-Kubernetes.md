@@ -25,10 +25,15 @@ Forwarding from [::1]:6060 -> 6060
 The HTTP endpoint will now be available as a local port.
 
 ## Generate the data
-You can then generate the file for the memory profile with curl and pipe the data to a file:
+You can then generate the file for the **memory** profile with curl and pipe the data to a file:
 ````shell
 $ curl http://localhost:6060/debug/pprof/heap  > heap.pprof
 ````
+
+Generate the file for the **CPU** profile with curl and pipe the data to a file (7200 seconds is two hours):
+```shell
+curl "http://localhost:6060/debug/pprof/profile?seconds=7200" > cpu.pprof
+```
 
 ## Analyze the data
 To analyze the data:
