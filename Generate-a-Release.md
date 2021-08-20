@@ -10,9 +10,14 @@ Follow these steps to generate a release:
 - update release note in [CHANGELOG.md](https://github.com/kyverno/kyverno/blob/main/CHANGELOG.md)
 - check-in the changes locally
 - add the tag
-- push all changes and tag to upstream
+- push all changes and the tag to upstream
 
-## Publish Helm Release Manually
+## Publish Helm Chart
+
+### Publish Helm Chart Automatically
+Tag a particular commit with tag `helm-chart-v*`, for example, `helm-chart-v1.2.3`.
+
+### Publish Helm Release Manually
 
 On the `main` branch, run:
 - `helm package ./charts/kyverno`, this will generate file `kyverno-<version>.tgz`
