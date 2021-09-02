@@ -1,0 +1,16 @@
+If you are new to the project and want to contribute, we have code walk-through sessions scheduled for each [Contributors Meeting](https://docs.google.com/document/d/1kFd4fpAoHS56mRHr73AZp9wknk1Ehy_hTB_KA7gJuy0/edit#). 
+
+Here are the links to the recordings (actively adding the latest recording to the top):
+
+- Generate controller (v1.4.2, Pooja): [Video (starts at 29:27)](https://nirmata.zoom.us/rec/share/wRGXby4n3STgEWy_r5q6_Xlh4-fQuPtysWLyHO8fgotyvLX09tXc_TacOT-nP4O1.bBr1HAqSer4ylgl1), Passcode: jJ9&5N!F
+
+- Processing flow for mutate and validate policies (v1.4.2, Shuting):
+[Video (starts at 44:50)](https://nirmata.zoom.us/rec/share/ruJBGfNHnVRZfqWaXIT4u8kk9HamLdtf5T8LlNq61RHrVU7qfPLTHfsUBSZklzRr.ozqjgJbStMAIIP6u), Passcode: Tef5=BXh 
+
+- Kyverno CLI test command (v1.4.2, vyankatesh) [Video (starts at 00:06)](https://nirmata.zoom.us/rec/share/NkNwzQWXBmWMUPXjEmubN0yV0cus-OL2jQNXrfPJbHR4qWVDAYb7v-fool8pKA1n.is2OC0XKIBg_HXei), Passcode: Hr20=Na+ 
+
+- ​​Kyverno CLI apply command (v1.4.2, Pooja) [Video (starts at 00:46)](https://nirmata.zoom.us/rec/share/AhiMG-RkJ4Pj91ulDOepqow8-8ka33_at0DdiP8vs6R99kGIMEmnlowm1jQSOFuL.unNhuNL_LYoZ0ZTj), Passcode: w^6^k#.t 
+
+- New rule for image verification (v1.4.2, Jim): [Video (starts at 05:36)](https://nirmata.zoom.us/rec/share/6OLi_aHShFOL3ldJ1QzTqE-bddUiICq_kXSHmhCtDRR5VqJT9MyRqUruke07JWJY.ZVEboHkHMduuiJ6e), Passcode: +0i8%+fp 
+
+- `any/all` support in match and exclude (v1.4.2, Arsh): [Video (starts at 01:49)](https://nirmata.zoom.us/rec/share/nmIRs-zVv-XdsevNdDD2cuYB-id9xqtAbopCcEzI1ipBErxGCUsW0uF5yv-BLegK.4qlTAsYrGxzSghvg), Passcode: +e+7?hW? 
