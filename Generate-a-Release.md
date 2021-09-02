@@ -5,7 +5,8 @@ Follow these steps to generate a release:
 
 - update `version` and `appVersion` in [charts/kyverno/Chart.yaml](charts/kyverno/Chart.yaml), `appVersion` represents the default image tag
 - update tag in [definitions/kustomization.yaml](definitions/kustomization.yaml)
-- update label `app.kubernetes.io/version` in [definitions/labels.yaml](definitions/labels.yaml)
+- update label `app.kubernetes.io/version` in [definitions/release/labels.yaml](definitions/release/labels.yaml)
+- update image tag in [definitions/release/kustomization.yaml](definitions/release/kustomization.yaml)
 - run `make release`, it writes the install.yaml to `definitions/install.yaml` and `definitions/release/install.yaml`
 - update release note in [CHANGELOG.md](https://github.com/kyverno/kyverno/blob/main/CHANGELOG.md)
 - check-in the changes locally
