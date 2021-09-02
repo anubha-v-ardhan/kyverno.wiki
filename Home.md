@@ -2,7 +2,7 @@
 
 Welcome to the Kyverno Dev wiki!
 
-The wiki is maintained and used by the Kyverno development team. For user documentation please see https://github.com/nirmata/kube-policy/blob/master/documentation.
+The wiki is maintained and used by the Kyverno development team. For user documentation please see https://kyverno.io/.
 
 We follow the [Fork & Pull workflow](https://reflectoring.io/github-fork-and-pull/) for development. 
 
