@@ -1,5 +1,5 @@
 Logging is implemented using `sigs.k8s.io/controller-runtime/pkg/log` that provides methods to define logs.
-- default log level is `2`. Can be modified by adding command-line argument `--v=<level_int>`.
+- default log level is `2`. Can be modified by adding command-line argument `-v=<level_int>`.
 - using klogr implementation.
 
 **Identifiers:**
