@@ -17,3 +17,4 @@ We follow the [Fork & Pull workflow](https://reflectoring.io/github-fork-and-pul
 * [Logging Conventions](https://github.com/kyverno/kyverno/wiki/Logging-Conventions)
 * [Profiling-Kyverno-on-Kubernetes](https://github.com/kyverno/kyverno/wiki/Profiling-Kyverno-on-Kubernetes)
 * [Generate a Release](https://github.com/kyverno/kyverno/wiki/Generate-a-Release)
+* [Training](https://github.com/kyverno/kyverno/wiki/Training)
