@@ -1,5 +1,8 @@
 If you are new to the project and want to contribute, we have code walk-through sessions scheduled for each [Contributors Meeting](https://docs.google.com/document/d/1kFd4fpAoHS56mRHr73AZp9wknk1Ehy_hTB_KA7gJuy0/edit#). 
 
+# Delevelopment Environment Setup
+
+Test Kyverno using a local image: [Video (starts at 27:38)](https://nirmata.zoom.us/rec/share/ZW5Q9WsP3UscahgipLM-_fjWtAdeUaR-0gsMalOyNkJT2rN5WAEauMuADgBtY0r7.sNhrgbzoV16Apr-E), Passcode: 2#fKk6!s
 
 # Code Walkthroughs
 
