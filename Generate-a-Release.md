@@ -3,7 +3,7 @@ The release is automated with GitHub Action. Once a new tag is pushed, it will t
 ## Generate a Release through Automated Jobs
 Follow these steps to generate a release:
 
-- update `version` and `appVersion` in [charts/kyverno/Chart.yaml](charts/kyverno/Chart.yaml), `appVersion` represents the default image tag
+- update `version` and `appVersion` in both [charts/kyverno/Chart.yaml](charts/kyverno/Chart.yaml) and [charts/kyverno-crds/Chart.yaml](charts/kyverno-crds/Chart.yaml), `appVersion` represents the default image tag
 - update label `app.kubernetes.io/version` in [definitions/release/labels.yaml](definitions/release/labels.yaml)
 - update image tag in [definitions/release/kustomization.yaml](definitions/release/kustomization.yaml)
 - run `make release`, it writes the install.yaml to `definitions/install.yaml` and `definitions/release/install.yaml`
