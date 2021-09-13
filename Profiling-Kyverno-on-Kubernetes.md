@@ -2,9 +2,9 @@
 To profile Kyverno application running inside a Kubernetes pod, set `--profile` flag to `true` in [install.yaml](https://github.com/kyverno/kyverno/blob/master/definitions/install.yaml). The default profiling port is 6060, and it can be configured via `profile-port`.
 
 ```
-  -profile
+  --profile
         Set this flag to 'true', to enable profiling.
-  -profile-port string
+  --profile-port string
         Enable profiling at given port, defaults to 6060. (default "6060")
 ```
 
