@@ -12,7 +12,7 @@ Simply run `hostname -I | cut -d' ' -f1` in your terminal and you should see the
 
 #### Step 2: Running Kyverno
 
-1. Run `sudo scripts/deploy-controller-debug.sh --serverIp=<server_IP>`. This script will generate TLS certificate for the webhook server and register the webhook configurations in the cluster. Also, it registers CustomResourceDefitions used in Kyverno.
+1. Run `sudo scripts/deploy-controller-debug.sh --serverIP=<server_IP>`. This script will generate TLS certificate for the webhook server and register the webhook configurations in the cluster. Also, it registers CustomResourceDefitions used in Kyverno.
 2. Start the controller using the following command: 
 ```
 go run ./cmd/kyverno/main.go --kubeconfig ~/.kube/config --serverIP=<server_IP>:<server_port>
