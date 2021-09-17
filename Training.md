@@ -8,12 +8,14 @@ Test Kyverno using a local image: [Video (starts at 27:38)](https://nirmata.zoom
 
 Here are the links to the recordings (actively adding the latest recording to the top):
 
+- Policy Validation (v1.4.3, Vyankatesh): [Video (starts at 02:16)](https://nirmata.zoom.us/rec/share/VdANo3PyhED2g3IuJtRyIYXmi9V7ESAjR4CCWmrcMu-7uK5notdgChZR6-dLSIt8.qmlN5tVLoq7fB0Gi), Passcode: y6808F#.
+
 - Generate controller (v1.4.2, Pooja): [Video (starts at 29:27)](https://nirmata.zoom.us/rec/share/wRGXby4n3STgEWy_r5q6_Xlh4-fQuPtysWLyHO8fgotyvLX09tXc_TacOT-nP4O1.bBr1HAqSer4ylgl1), Passcode: jJ9&5N!F
 
 - Processing flow for mutate and validate policies (v1.4.2, Shuting):
 [Video (starts at 44:50)](https://nirmata.zoom.us/rec/share/ruJBGfNHnVRZfqWaXIT4u8kk9HamLdtf5T8LlNq61RHrVU7qfPLTHfsUBSZklzRr.ozqjgJbStMAIIP6u), Passcode: Tef5=BXh 
 
-- Kyverno CLI test command (v1.4.2, vyankatesh) [Video (starts at 00:06)](https://nirmata.zoom.us/rec/share/NkNwzQWXBmWMUPXjEmubN0yV0cus-OL2jQNXrfPJbHR4qWVDAYb7v-fool8pKA1n.is2OC0XKIBg_HXei), Passcode: Hr20=Na+ 
+- Kyverno CLI test command (v1.4.2, Vyankatesh) [Video (starts at 00:06)](https://nirmata.zoom.us/rec/share/NkNwzQWXBmWMUPXjEmubN0yV0cus-OL2jQNXrfPJbHR4qWVDAYb7v-fool8pKA1n.is2OC0XKIBg_HXei), Passcode: Hr20=Na+ 
 
 - ​​Kyverno CLI apply command (v1.4.2, Pooja) [Video (starts at 00:46)](https://nirmata.zoom.us/rec/share/AhiMG-RkJ4Pj91ulDOepqow8-8ka33_at0DdiP8vs6R99kGIMEmnlowm1jQSOFuL.unNhuNL_LYoZ0ZTj), Passcode: w^6^k#.t 
 
