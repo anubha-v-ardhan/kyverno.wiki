@@ -2,6 +2,71 @@
 
 To run the controller using a kubeconfig you should prepare TLS key/certificate pair for webhook, which will run on localhost, and explicitly provide these files with kubeconfig to the controller. There are two steps to this:
 
+### Steps to build and run Kyverno locally on a KinD cluster
+This section is contributed by @siddharthlal25.
+
+#### Step 1:
+Install KinD using the steps in [this](https://kind.sigs.k8s.io/docs/user/quick-start/#installation) link.
+Create the KinD cluster locally using:
+```
+kind create cluster
+```
+
+#### Step 2:
+Install kyverno using instructions mentioned in the [official documentation](https://kyverno.io/docs/installation/).
+
+#### Step 3:
+Create the docker image of the local code using:
+```
+make docker-build-kyverno-local
+```
+Note: GO environment is required before running the `make` command.
+
+#### Step 4:
+Load the docker image in the KinD cluster using:
+```
+kind load docker-image ghcr.io/kyverno/kyverno:latest --name <name of cluster>
+```
+
+#### Step 5:
+Edit the deployment configuration of kyverno to always take the latest image for the kyverno container.
+```
+image: ghcr.io/kyverno/kyverno:latest
+imagePullPolicy: IfNotPresent
+```
+(Basically one needs to replace the version by latest and make sure that `imagePullPolicy` is set to `IfNotPresent`)
+
+#### Step 6:
+Now one can manually delete the pod to create a new pod, when the new pod is created the local latest image is loaded into the pod.
+
+#### Steps 7:
+This step helps in verifying the proper loading of image.
+This is the output for `Step3`:
+```
+CGO_ENABLED=0 GOOS=linux go build -o /home/slal/kyverno/cmd/kyverno/kyverno -tags disable_aws,disable_azure,disable_gcp -ldflags="-s -w -X github.com/kyverno/kyverno/pkg/version.BuildVersion=v1.4.3-rc2 -X github.com/kyverno/kyverno/pkg/version.BuildHash=main/0660db94bd7761346fff54bcbc6d10c0aa79eaf5 -X github.com/kyverno/kyverno/pkg/version.BuildTime=2021-09-22_03:21:27PM"
+...
+```
+Make a note of the time mentioned.
+
+Next, look into the logs of the pod running the kyverno application using:
+```
+kubectl logs <name of pod> -n kyverno
+```
+The output will be of this nature:
+```
+I0922 15:27:36.449349       1 version.go:17]  "msg"="Kyverno"  "Version"="v1.4.3-rc2"
+I0922 15:27:36.449379       1 version.go:18]  "msg"="Kyverno"  "BuildHash"="main/0660db94bd7761346fff54bcbc6d10c0aa79eaf5"
+I0922 15:27:36.449385       1 version.go:19]  "msg"="Kyverno"  "BuildTime"="2021-09-22_03:21:27PM"
+I0922 15:27:36.449563       1 config.go:98] CreateClientConfig "msg"="Using in-cluster configuration"  
+...
+```
+Match the `BuildTime` with the time mentioned while creation of image to verify the image loaded is correct.
+
+
+
+### Steps to build and run Kyverno locally on a Minikube cluster
+
+
 #### Step 1: Finding the Server IP
 Before running the scripts and starting the controller you will need the `server_ip` where Kyverno will be running. This is the same as the IP of your host which you can find based on your OS:
 
@@ -21,7 +86,7 @@ You can use any free port for `<server_port>`. If you aren't sure which port is 
 
 Note: once the certificate is created with `serverIP`, you don't need to re-run the script when restarting Kyverno.
 
-### Regenrating YAMLs
+### Regenerating YAMLs
 If you make changes to any of the CRD structs you need to run the following commands to regenerate the YAML files:
 ```
 make kustomize-crd
