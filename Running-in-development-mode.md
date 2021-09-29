@@ -1,8 +1,23 @@
 ## Running in a development environment
 
-To run the controller using a kubeconfig you should prepare TLS key/certificate pair for webhook, which will run on localhost, and explicitly provide these files with kubeconfig to the controller. There are two steps to this:
+This page 
+- Prerequisite
+- Build and run Kyverno locally on a KinD cluster
+- Build and run Kyverno locally on a Minikube cluster
+- Develop Kyverno CLI locally
+- Regenerating YAMLs
+- Troubleshooting
 
-### Steps to build and run Kyverno locally on a KinD cluster
+
+### Prerequisite
+The only pre-requisite is that you need to have [Go](https://golang.org/) installed and set up correctly in your local development environment. Also, your Go version must be greater than `1.16` thus it is recommended to install the latest release. Here's a great set of resources that can help you set up Go development in your local environment.
+
+* You can download the latest binary release of [Go](https://golang.org/) from [here](https://golang.org/dl/)
+* https://learn.gopherguides.com/courses/preparing-your-environment-for-go-development
+* If you're on a Windows machine, follow [this](https://learn.gopherguides.com/courses/preparing-your-environment-for-go-development/modules/setting-up-windows/)
+* If you're on a Mac or Linux machine, follow [this](https://learn.gopherguides.com/courses/preparing-your-environment-for-go-development/modules/setting-up-mac-linux/)
+
+### Build and run Kyverno locally on a KinD cluster
 This section is contributed by @siddharthlal25.
 
 #### Step 1:
@@ -64,8 +79,9 @@ Match the `BuildTime` with the time mentioned while creation of image to verify 
 
 
 
-### Steps to build and run Kyverno locally on a Minikube cluster
+### Build and run Kyverno locally on a Minikube cluster
 
+To run the controller using a kubeconfig you should prepare TLS key/certificate pair for webhook, which will run on localhost, and explicitly provide these files with kubeconfig to the controller. There are two steps to this:
 
 #### Step 1: Finding the Server IP
 Before running the scripts and starting the controller you will need the `server_ip` where Kyverno will be running. This is the same as the IP of your host which you can find based on your OS:
@@ -85,6 +101,55 @@ go run ./cmd/kyverno/main.go --kubeconfig ~/.kube/config --serverIP=<server_IP>:
 You can use any free port for `<server_port>`. If you aren't sure which port is free try typing a random four digit number :P 
 
 Note: once the certificate is created with `serverIP`, you don't need to re-run the script when restarting Kyverno.
+
+### Develop Kyverno CLI locally
+
+"_The Kyverno Command Line Interface (CLI) is designed to validate and test policy behavior to resources prior to adding them to a cluster. The CLI can be used in CI/CD pipelines to assist with the resource authoring process to ensure they conform to standards prior to them being deployed._"
+
+You can install and use the kyverno CLI using [`krew`](https://kyverno.io/docs/kyverno-cli/#install-via-krew), [`yay`](https://kyverno.io/docs/kyverno-cli/#install-via-aur-archlinux) or by directly [building it from source](https://kyverno.io/docs/kyverno-cli/#building-the-cli-from-source). In this section, we will show how to develop kyverno CLI locally. Basically, the usage remains the same except that here, you've to execute the Go package i.e. `cmd/cli/kubectl-kyverno/main.go` which essentially calls the kyverno CLI.
+
+
+Let's say you've to run the `test` command to `validate` the [Disallow Latest Tag](https://kyverno.io/policies/best-practices/disallow_latest_tag/disallow_latest_tag/) policy.
+To do this using the kyverno CLI, you run: <br>
+```
+kyverno test ../policies/best-practices/disallow_latest_tag
+```
+
+#### Steps to run Kyverno CLI:
+1. Make sure you've cloned the fork of [`kyverno/kyverno`](https://github.com/kyverno/kyverno) and [`kyverno/policies`](https://github.com/kyverno/policies) in the same directory. Your workspace should be looking something like this:
+
+```
+/kyverno
+    api
+    charts
+    cmd
+    definitions
+    docs...
+
+/policies
+    best-practices
+    cert-manager
+    other
+    pod-security...
+```
+
+2. `cd` into `kyverno` directory _(which is your local fork of [`kyverno/kyverno`](https://github.com/kyverno/kyverno))_
+3. Run the following command:
+
+```
+go run ./cmd/cli/kubectl-kyverno/main.go test ../policies/best-practices/disallow_latest_tag
+```
+4. Once execute the above command, you'll get an output as follows:
+```
+Executing disallow_latest_tag...
+applying 1 policy to 1 resource... 
+│───│─────────────────────│────────────────────│───────────│────────│
+│ # │ POLICY              │ RULE               │ RESOURCE  │ RESULT │
+│───│─────────────────────│────────────────────│───────────│────────│
+│ 1 │ disallow-latest-tag │ require-image-tag  │ myapp-pod │ Pass   │
+│ 2 │ disallow-latest-tag │ validate-image-tag │ myapp-pod │ Pass   │
+│───│─────────────────────│────────────────────│───────────│────────│
+```
 
 ### Regenerating YAMLs
 If you make changes to any of the CRD structs you need to run the following commands to regenerate the YAML files:
