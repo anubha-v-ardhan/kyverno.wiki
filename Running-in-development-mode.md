@@ -2,11 +2,11 @@
 
 This page 
 - [Prerequisite](https://github.com/kyverno/kyverno/wiki/Running-in-development-mode#prerequisite)
-- Build and run Kyverno locally on a KinD cluster
-- Build and run Kyverno locally on a Minikube cluster
-- Develop Kyverno CLI locally
-- Regenerating YAMLs
-- Troubleshooting
+- [Build and run Kyverno locally on a KinD cluster](https://github.com/kyverno/kyverno/wiki/Running-in-development-mode#build-and-run-kyverno-locally-on-a-kind-cluster)
+- [Build and run Kyverno locally on a Minikube cluster](https://github.com/kyverno/kyverno/wiki/Running-in-development-mode#build-and-run-kyverno-locally-on-a-minikube-cluster)
+- [Develop Kyverno CLI locally](https://github.com/kyverno/kyverno/wiki/Running-in-development-mode#develop-kyverno-cli-locally)
+- [Regenerating YAMLs](https://github.com/kyverno/kyverno/wiki/Running-in-development-mode#regenerating-yamls)
+- [Troubleshooting](https://github.com/kyverno/kyverno/wiki/Running-in-development-mode#troubleshooting)
 
 
 ### Prerequisite
