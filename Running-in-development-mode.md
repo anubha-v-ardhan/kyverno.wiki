@@ -1,6 +1,6 @@
 ## Running in a development environment
 
-This page 
+This page contains:
 - [Prerequisite](https://github.com/kyverno/kyverno/wiki/Running-in-development-mode#prerequisite)
 - [Build and run Kyverno locally on a KinD cluster](https://github.com/kyverno/kyverno/wiki/Running-in-development-mode#build-and-run-kyverno-locally-on-a-kind-cluster)
 - [Build and run Kyverno locally on a Minikube cluster](https://github.com/kyverno/kyverno/wiki/Running-in-development-mode#build-and-run-kyverno-locally-on-a-minikube-cluster)
