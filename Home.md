@@ -17,5 +17,5 @@ We follow the [Fork & Pull workflow](https://reflectoring.io/github-fork-and-pul
 * [Logging Conventions](https://github.com/kyverno/kyverno/wiki/Logging-Conventions)
 * [Profiling-Kyverno-on-Kubernetes](https://github.com/kyverno/kyverno/wiki/Profiling-Kyverno-on-Kubernetes)
 * [Generate a Release](https://github.com/kyverno/kyverno/wiki/Generate-a-Release)
-* [Running in development mode](https://github.com/kyverno/kyverno/wiki/Running-in-development-mode)
+* [Running in Development Mode](https://github.com/kyverno/kyverno/wiki/Running-in-development-mode)
 * [Training](https://github.com/kyverno/kyverno/wiki/Training)
