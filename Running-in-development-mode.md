@@ -1,7 +1,7 @@
 ## Running in a development environment
 
 This page 
-- Prerequisite
+- [Prerequisite](https://github.com/kyverno/kyverno/wiki/Running-in-development-mode#prerequisite)
 - Build and run Kyverno locally on a KinD cluster
 - Build and run Kyverno locally on a Minikube cluster
 - Develop Kyverno CLI locally
@@ -103,6 +103,8 @@ You can use any free port for `<server_port>`. If you aren't sure which port is 
 Note: once the certificate is created with `serverIP`, you don't need to re-run the script when restarting Kyverno.
 
 ### Develop Kyverno CLI locally
+
+This section is contributed by @CIPHERTron.
 
 "_The Kyverno Command Line Interface (CLI) is designed to validate and test policy behavior to resources prior to adding them to a cluster. The CLI can be used in CI/CD pipelines to assist with the resource authoring process to ensure they conform to standards prior to them being deployed._"
 
