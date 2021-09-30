@@ -8,6 +8,8 @@ Test Kyverno using a local image: [Video (starts at 27:38)](https://nirmata.zoom
 
 Here are the links to the recordings (actively adding the latest recording to the top):
 
+- Generate Cleanup Controller (v1.4.3, Pooja): [Video (starts at 00:41)](https://nirmata.zoom.us/rec/share/Z4cp_-tphbEWxX0ql9UotQsjLZI5-uUskMb9EnchuUzL38joKku9C7Xnmaxei_v3.WHL3YKvrSWI78fLD), Passcode: ^0@dH3mM
+
 - Mutation Policy Application (v1.4.3, Shuting): [Video (starts at 04:05)](https://nirmata.zoom.us/rec/share/a6Um1XtsKdo_YMPhblN8UjfoW55LOT3rZRFRe8_p2gw2736h3it1IyTxQceqwXjx.bxAc86JtK9eUA8uV), Passcode: s79$UG*N
 
 - Policy Validation (v1.4.3, Vyankatesh): [Video (starts at 02:16)](https://nirmata.zoom.us/rec/share/VdANo3PyhED2g3IuJtRyIYXmi9V7ESAjR4CCWmrcMu-7uK5notdgChZR6-dLSIt8.qmlN5tVLoq7fB0Gi), Passcode: y6808F#.
