@@ -11,7 +11,7 @@ Code generation for the CRD controller depends on kubernetes/hack, so before usi
 
 ## Cloning
 
-`git clone https://github.com/nirmata/kyverno.git $GOPATH/src/github.com/nirmata/kyverno`
+`git clone https://github.com/nirmata/kyverno.git $GOPATH/src/github.com/kyverno/kyverno`
 
 Make sure that you use exactly the same subdirectory of the `$GOPATH` as shown above.
 
