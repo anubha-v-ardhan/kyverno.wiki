@@ -20,7 +20,7 @@ Make sure that you use exactly the same subdirectory of the `$GOPATH` as shown a
 
 We are using the code generator for the custom resource objects from here: https://github.com/kubernetes/code-generator. The project files are used in `scripts/update-codegen.sh` to generate boiler-plate code.
 
-Clone the project repo branch `v0.21.3` at `$GOPATH/src/k8s.io`. The branch should match the version of `client-go` used in the Kyverno go.mod.
+Clone the K8s code-generator repo branch `v0.21.3` at `$GOPATH/src/k8s.io`. The branch should match the version of `client-go` used in the Kyverno go.mod.
 
 `git clone --branch v0.21.3 https://github.com/kubernetes/code-generator.git`
 
