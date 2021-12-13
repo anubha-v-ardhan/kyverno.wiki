@@ -13,5 +13,7 @@ Update `charts\kyverno\templates` and `charts\kyverno\crds`.
 
 ## CRDs
 
-After updating API structures (e.g. in `https://github.com/kyverno/kyverno/tree/main/api/kyverno/v1`) run `make kyverno-crd` to generate CRD YAMLs, and then `make kustomize-crd` to update the manifests.
+After updating [API structures](https://github.com/kyverno/kyverno/tree/main/api/kyverno/) run:
+1. `make kyverno-crd` to generate CRD YAMLs, and then; 
+2. `make kustomize-crd` to update the manifests.
 
