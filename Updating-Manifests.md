@@ -2,8 +2,8 @@ Here are the steps to update the installation YAML files and Helm chart:
 
 ## YAMLs
 
-1. Update the Kyverno Deployment in `definitions\manifest`.
-2. Update the Kyverno Service and other resources in `definitions\k8s-resource`
+1. Update the Kyverno Deployment in `configs\manifest`.
+2. Update the Kyverno Service and other resources in `configs\k8s-resource`
 
 During a build the `make kustomize-crd` targets will generate and kustomize resources from these definitions.
 
