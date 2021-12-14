@@ -170,7 +170,7 @@ kubectl port-forward service/kyverno-svc-metrics 8000 -n kyverno
 2. Run the tests
 
 ```sh
-make test-e2e
+make test-e2e-local
 ```
 
 
