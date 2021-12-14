@@ -6,6 +6,7 @@ This page contains:
 - [Build and run Kyverno locally on a Minikube cluster](https://github.com/kyverno/kyverno/wiki/Running-in-development-mode#build-and-run-kyverno-locally-on-a-minikube-cluster)
 - [Develop Kyverno CLI locally](https://github.com/kyverno/kyverno/wiki/Running-in-development-mode#develop-kyverno-cli-locally)
 - [Regenerating YAMLs](https://github.com/kyverno/kyverno/wiki/Running-in-development-mode#regenerating-yamls)
+- [Running e2e tests](#running-e2-tests)
 - [Troubleshooting](https://github.com/kyverno/kyverno/wiki/Running-in-development-mode#troubleshooting)
 
 
@@ -152,6 +153,25 @@ applying 1 policy to 1 resource...
 │ 2 │ disallow-latest-tag │ validate-image-tag │ myapp-pod │ Pass   │
 │───│─────────────────────│────────────────────│───────────│────────│
 ```
+
+### Running E2E Tests
+
+The e2e tests that run when a PR is submitted use a Kind cluster. The tests use the Kyverno metrics endpoint to check if policies are deployed successfully. Hence, a connection to the Kyverno metrics service is required.
+
+Here are the steps:
+
+1. Enable port forwarding
+
+```sh
+kubectl port-forward service/kyverno-svc-metrics 8000 -n kyverno
+```
+
+2. Run the tests
+
+```sh
+make test-e2e
+```
+
 
 ### Regenerating YAMLs
 If you make changes to any of the CRD structs you need to run the following commands to regenerate the YAML files:
