@@ -6,7 +6,8 @@ This page contains:
 - [Build and run Kyverno locally on a Minikube cluster](https://github.com/kyverno/kyverno/wiki/Running-in-development-mode#build-and-run-kyverno-locally-on-a-minikube-cluster)
 - [Develop Kyverno CLI locally](https://github.com/kyverno/kyverno/wiki/Running-in-development-mode#develop-kyverno-cli-locally)
 - [Running e2e tests](https://github.com/kyverno/kyverno/wiki/Running-in-development-mode#running-e2e-tests)
-- [Regenerating YAMLs](https://github.com/kyverno/kyverno/wiki/Running-in-development-mode#regenerating-yamls)
+- [Generating YAMLs](https://github.com/kyverno/kyverno/wiki/Running-in-development-mode#generating-yamls)
+- [Generating API classes](https://github.com/kyverno/kyverno/wiki/Running-in-development-mode#generating-api-classes)
 - [Troubleshooting](https://github.com/kyverno/kyverno/wiki/Running-in-development-mode#troubleshooting)
 
 
@@ -173,13 +174,18 @@ make test-e2e
 ```
 
 
-### Regenerating YAMLs
+### Generating YAMLs
 If you make changes to any of the CRD structs you need to run the following commands to regenerate the YAML files:
 ```
 make kustomize-crd
 make kyverno-crd 
 ```
 Running `sudo scripts/deploy-controller-debug.sh --serverIp=<server_IP>` would apply these changed YAML files.
+
+
+### Generating API classes
+
+To generate the standard Kubernetes API code, run the [codegen](https://github.com/kyverno/kyverno/blob/main/scripts/update-codegen.sh) script.
 
 
 ### Troubleshooting
