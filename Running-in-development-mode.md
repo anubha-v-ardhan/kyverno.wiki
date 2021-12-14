@@ -5,8 +5,8 @@ This page contains:
 - [Build and run Kyverno locally on a KinD cluster](https://github.com/kyverno/kyverno/wiki/Running-in-development-mode#build-and-run-kyverno-locally-on-a-kind-cluster)
 - [Build and run Kyverno locally on a Minikube cluster](https://github.com/kyverno/kyverno/wiki/Running-in-development-mode#build-and-run-kyverno-locally-on-a-minikube-cluster)
 - [Develop Kyverno CLI locally](https://github.com/kyverno/kyverno/wiki/Running-in-development-mode#develop-kyverno-cli-locally)
+- [Running e2e tests](https://github.com/kyverno/kyverno/wiki/Running-in-development-mode#running-e2e-tests)
 - [Regenerating YAMLs](https://github.com/kyverno/kyverno/wiki/Running-in-development-mode#regenerating-yamls)
-- [Running e2e tests](#running-e2-tests)
 - [Troubleshooting](https://github.com/kyverno/kyverno/wiki/Running-in-development-mode#troubleshooting)
 
 
