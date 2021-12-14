@@ -173,6 +173,8 @@ kubectl port-forward service/kyverno-svc-metrics 8000 -n kyverno
 make test-e2e-local
 ```
 
+**Note**: some tests require older cluster versions, and may fail with newer Kubernetes versions, as API types are deprecated and removed.
+
 
 ### Generating YAMLs
 If you make changes to any of the CRD structs you need to run the following commands to regenerate the YAML files:
