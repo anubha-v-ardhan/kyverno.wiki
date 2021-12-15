@@ -159,19 +159,9 @@ applying 1 policy to 1 resource...
 
 The e2e tests that run when a PR is submitted use a Kind cluster. The tests use the Kyverno metrics endpoint to check if policies are deployed successfully. Hence, a connection to the Kyverno metrics service is required.
 
-Here are the steps:
+The `make test-e2e-local` command sets up the port forwarding, installs a role for test, and then executes the e2e tests. Details at:
 
-1. Enable port forwarding
-
-```sh
-kubectl port-forward service/kyverno-svc-metrics 8000 -n kyverno
-```
-
-2. Run the tests
-
-```sh
-make test-e2e-local
-```
+    https://github.com/kyverno/kyverno/blob/main/Makefile#L239
 
 **Note**: some tests require older cluster versions, and may fail with newer Kubernetes versions, as API types are deprecated and removed.
 
