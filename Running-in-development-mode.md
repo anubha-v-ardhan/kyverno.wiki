@@ -42,13 +42,15 @@ Note: GO environment is required before running the `make` command.
 #### Step 4:
 Load the docker image in the KinD cluster using:
 ```
-kind load docker-image ghcr.io/kyverno/kyverno:latest --name <name of cluster>
+kind load docker-image ghcr.io/kyverno/kyverno:1.6-dev-latest --name <name of cluster>
 ```
+
+Note that the latest image tag varies across different releases. If you are developing against the latest `main` branch, the tag is built via `<major>.<current_active_minor_release>-dev-latest`.
 
 #### Step 5:
 Edit the deployment configuration of kyverno to always take the latest image for the kyverno container.
 ```
-image: ghcr.io/kyverno/kyverno:latest
+image: ghcr.io/kyverno/kyverno:1.6-dev-latest
 imagePullPolicy: IfNotPresent
 ```
 (Basically one needs to replace the version by latest and make sure that `imagePullPolicy` is set to `IfNotPresent`)
