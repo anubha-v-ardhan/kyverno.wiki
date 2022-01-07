@@ -6,6 +6,7 @@ This page contains:
 - [Build and run Kyverno locally on a Minikube cluster](https://github.com/kyverno/kyverno/wiki/Running-in-development-mode#build-and-run-kyverno-locally-on-a-minikube-cluster)
 - [Develop Kyverno CLI locally](https://github.com/kyverno/kyverno/wiki/Running-in-development-mode#develop-kyverno-cli-locally)
 - [Running e2e tests](https://github.com/kyverno/kyverno/wiki/Running-in-development-mode#running-e2e-tests)
+- [Upgrade Testing](https://github.com/kyverno/kyverno/wiki/Running-in-development-mode/_edit#upgrade-testing)
 - [Generating YAMLs](https://github.com/kyverno/kyverno/wiki/Running-in-development-mode#generating-yamls)
 - [Generating API classes](https://github.com/kyverno/kyverno/wiki/Running-in-development-mode#generating-api-classes)
 - [Troubleshooting](https://github.com/kyverno/kyverno/wiki/Running-in-development-mode#troubleshooting)
@@ -167,6 +168,30 @@ The `make test-e2e-local` command sets up the port forwarding, installs a role f
 
 **Note**: some tests require older cluster versions, and may fail with newer Kubernetes versions, as API types are deprecated and removed.
 
+### Upgrade Testing
+
+To make sure the upgrade is smooth for users, we can run a Helm upgrade test. Below is an example for upgrade from `1.5.2` to dev.
+1. Set tag in `charts/kyverno/values.yaml`
+```yaml
+image:
+  repository: ghcr.io/kyverno/kyverno
+  # Defaults to appVersion in Chart.yaml if omitted
+  tag: 1.6-dev-latest # replaced in e2e tests
+```
+2. Build kyverno image and load to cluster
+```bash
+$ make docker-build-kyverno-local
+$ kind load docker-image ghcr.io/kyverno/kyverno:1.6-dev-latest
+```
+3. Install Kyverno using Helm
+```bash
+$ helm install -n kyverno kyverno kyverno/kyverno --version 2.1.4
+```
+4. Upgrade Kyverno to dev chart
+```bash
+$ helm upgrade -n kyverno kyverno ./charts/kyverno/
+```
+5. Check for changes
 
 ### Generating YAMLs
 If you make changes to any of the CRD structs you need to run the following commands to regenerate the YAML files:
@@ -180,7 +205,6 @@ Running `sudo scripts/deploy-controller-debug.sh --serverIp=<server_IP>` would a
 ### Generating API classes
 
 To generate the standard Kubernetes API code, run the [codegen](https://github.com/kyverno/kyverno/blob/main/scripts/update-codegen.sh) script.
-
 
 ### Troubleshooting
 
