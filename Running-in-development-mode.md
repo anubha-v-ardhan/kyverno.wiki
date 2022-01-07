@@ -6,7 +6,7 @@ This page contains:
 - [Build and run Kyverno locally on a Minikube cluster](https://github.com/kyverno/kyverno/wiki/Running-in-development-mode#build-and-run-kyverno-locally-on-a-minikube-cluster)
 - [Develop Kyverno CLI locally](https://github.com/kyverno/kyverno/wiki/Running-in-development-mode#develop-kyverno-cli-locally)
 - [Running e2e tests](https://github.com/kyverno/kyverno/wiki/Running-in-development-mode#running-e2e-tests)
-- [Upgrade Testing](https://github.com/kyverno/kyverno/wiki/Running-in-development-mode/_edit#upgrade-testing)
+- [Upgrade Testing](https://github.com/kyverno/kyverno/wiki/Running-in-development-mode/#upgrade-testing)
 - [Generating YAMLs](https://github.com/kyverno/kyverno/wiki/Running-in-development-mode#generating-yamls)
 - [Generating API classes](https://github.com/kyverno/kyverno/wiki/Running-in-development-mode#generating-api-classes)
 - [Troubleshooting](https://github.com/kyverno/kyverno/wiki/Running-in-development-mode#troubleshooting)
