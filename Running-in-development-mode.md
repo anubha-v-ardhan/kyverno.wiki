@@ -170,6 +170,32 @@ The `make test-e2e-local` command sets up the port forwarding, installs a role f
 
 ### Upgrade Testing
 
+**Kubectl**
+
+Below is an example for upgrade from `1.5.2` to dev.
+1. Set tag in `config/install.yaml`
+```yaml
+          value: kyverno-svc
+        image: ghcr.io/kyverno/kyverno:1.6-dev-latest
+        imagePullPolicy: IfNotPresent
+```
+2. Build kyverno image and load to cluster
+```bash
+$ make docker-build-kyverno-local
+$ kind load docker-image ghcr.io/kyverno/kyverno:1.6-dev-latest
+```
+3. Install Kyverno
+```bash
+kubectl create -f https://raw.githubusercontent.com/kyverno/kyverno/v1.5.2/definitions/release/install.yaml
+```
+4. Upgrade Kyverno
+```bash
+$ kubectl apply -f config/install.yaml
+```
+5. Check for changes
+
+**Helm**
+
 To make sure the upgrade is smooth for users, we can run a Helm upgrade test. Below is an example for upgrade from `1.5.2` to dev.
 1. Set tag in `charts/kyverno/values.yaml`
 ```yaml
