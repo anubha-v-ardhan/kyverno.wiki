@@ -3,14 +3,15 @@ The release is automated with GitHub Action. Once a new tag is pushed, it will t
 ## Generate a Release through Automated Jobs
 Follow these steps to generate a release:
 
+- create a release branch on your forked repo
 - update `version` and `appVersion` in both [charts/kyverno/Chart.yaml](charts/kyverno/Chart.yaml) and [charts/kyverno-policies/Chart.yaml](charts/kyverno-policies/Chart.yaml), `appVersion` represents the default image tag
 - update label `app.kubernetes.io/version` in [definitions/release/labels.yaml](definitions/release/labels.yaml)
 - update image tag in [definitions/release/kustomization.yaml](definitions/release/kustomization.yaml)
 - run `make release`, it writes the install.yaml to `definitions/install.yaml` and `definitions/release/install.yaml`
 - update release note in [CHANGELOG.md](https://github.com/kyverno/kyverno/blob/main/CHANGELOG.md)
-- check-in the changes locally
-- add the tag
-- push all changes and the tag to upstream
+- check-in the changes and create a PR to merge to the upstream release branch
+- collaborate with maintainers to merge the PR
+- tag the merged commit with `v1.2.3`, for example, to trigger the release process
 
 ## Publish Helm Chart
 
