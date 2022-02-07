@@ -21,7 +21,7 @@ The only pre-requisite is that you need to have [Go](https://golang.org/) instal
 * If you're on a Mac or Linux machine, follow [this](https://learn.gopherguides.com/courses/preparing-your-environment-for-go-development/modules/setting-up-mac-linux/)
 
 ### Build and run Kyverno locally on a KinD cluster
-This section is contributed by @siddharthlal25.
+This section is contributed by @siddharthlal25, @shreemaan-abhishek.
 
 #### Step 1:
 Install KinD using the steps in [this](https://kind.sigs.k8s.io/docs/user/quick-start/#installation) link.
@@ -34,21 +34,47 @@ kind create cluster
 Install kyverno using instructions mentioned in the [official documentation](https://kyverno.io/docs/installation/).
 
 #### Step 3:
+[Clone](https://github.com/kyverno/kyverno/wiki/Building#cloning) the codebase in your local machine. Be sure to checkout the prerequisites for cloning.
+
+#### Step 4:
+`cd` into the project's root using:
+```
+cd $GOPATH/src/github.com/kyverno/kyverno
+```
+
+#### Step 5:
 Create the docker image of the local code using:
 ```
 make docker-build-kyverno-local
 ```
-Note: GO environment is required before running the `make` command.
 
-#### Step 4:
+Example Output:
+```
+=> [internal] load build definition from localDockerfile                                           0.0s
+ => => transferring dockerfile: 41B                                                                0.0s
+ => [internal] load .dockerignore                                                                  0.0s
+ => => transferring context: 2B                                                                    0.0s
+ => [internal] load build context                                                                  1.4s
+ => => transferring context: 61.31MB                                                               1.4s
+ => [1/2] ADD kyverno /kyverno                                                                     0.0s
+ => [2/2] ADD ca-certificates.crt /etc/ssl/certs/                                                  0.1s
+ => exporting to image                                                                             0.1s
+ => => exporting layers                                                                            0.1s
+ => => writing image sha256:b9cfffc6ca45d168d2927b13f2cf1b672d2da21197ea913db7e94fe325006502       0.0s
+ => => naming to ghcr.io/kyverno/kyverno:v1.5.0-rc1-121-g497514fd                                  0.0s
+```
+
+Here, `ghcr.io/kyverno/kyverno:v1.5.0-rc1-121-g497514fd` is the name of the image that you will use in the next step.
+
+#### Step 6:
 Load the docker image in the KinD cluster using:
 ```
-kind load docker-image ghcr.io/kyverno/kyverno:1.6-dev-latest --name <name of cluster>
+kind load docker-image <name of image> --name <name of cluster>
 ```
 
-Note that the latest image tag varies across different releases. If you are developing against the latest `main` branch, the tag is built via `<major>.<current_active_minor_release>-dev-latest`.
+Note that the latest image tag varies across different releases. You'll get the name of the image as an output of Step 3.
 
-#### Step 5:
+#### Step 7:
 Edit the deployment configuration of kyverno to always take the latest image for the kyverno container.
 ```
 image: ghcr.io/kyverno/kyverno:1.6-dev-latest
@@ -56,10 +82,10 @@ imagePullPolicy: IfNotPresent
 ```
 (Basically one needs to replace the version by latest and make sure that `imagePullPolicy` is set to `IfNotPresent`)
 
-#### Step 6:
+#### Step 8:
 Now one can manually delete the pod to create a new pod, when the new pod is created the local latest image is loaded into the pod.
 
-#### Steps 7:
+#### Step 9:
 This step helps in verifying the proper loading of image.
 This is the output for `Step3`:
 ```
@@ -175,7 +201,7 @@ The `make test-e2e-local` command sets up the port forwarding, installs a role f
 Below is an example for upgrade from `1.5.2` to dev.
 1. Set tag in `config/install.yaml`
 ```yaml
-          value: kyverno-svc
+        value: kyverno-svc
         image: ghcr.io/kyverno/kyverno:1.6-dev-latest
         imagePullPolicy: IfNotPresent
 ```
