@@ -1,4 +1,4 @@
-**Under-Development**
+**\*\*Scenario tests are deprecated. Please use CLI tests going forward. For documentation on how to write CLI tests, see [here](https://kyverno.io/docs/kyverno-cli/).\*\***
 
 
 A lightweight testing framework is available to check if the policy engine processing by providing policy & resources to be applied on as the input, and the expected output as a result.
