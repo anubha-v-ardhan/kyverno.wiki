@@ -11,12 +11,11 @@ Code generation for the CRD controller depends on kubernetes/hack, so before usi
 
 ## Cloning
 
-`git clone https://github.com/nirmata/kyverno.git $GOPATH/src/github.com/kyverno/kyverno`
+`git clone https://github.com/kyverno/kyverno.git $GOPATH/src/github.com/kyverno/kyverno`
 
 Make sure that you use exactly the same subdirectory of the `$GOPATH` as shown above.
 
-
-## Building
+## Generating the client
 
 We are using the code generator for the custom resource objects from here: https://github.com/kubernetes/code-generator. The project files are used in `scripts/update-codegen.sh` to generate boiler-plate code.
 
@@ -30,7 +29,18 @@ Generate additional controller code before compiling the project:
 
 `scripts/update-codegen.sh`
 
-The above script overwrites `pkg/client/listers/kyverno/v1alpha1/expansion_generated.go` as recreates the files, the `expansion_generated.go` contains helper functions as an expansion to the lister interface. Do copy them from the repo.
+### Custom expansion
+
+The above script generates standard Kubernetes client code for Kyverno APIs.
+
+However some APIs support custom methods and those are added to the generated client through the **expansion** mechanism.
+
+To add custom expansion for an API called `foo` for example, the code generator tool looks for a file called `foo_expansion.go`.
+If such a file is present, it is expected to contain the expansion interfaces (`FooListerExpansion`, `FooNamespaceListerExpansion`, ...) and the implementation for the methods declared in the interfaces, based on the concrete type generated (`fooLister`, `fooNamespaceLister`, ...).
+
+This way, the client code can be regenerated at any time, while preserving custom expansion methods.
+
+## Building the controller
 
 Then you can build the controller:
 
