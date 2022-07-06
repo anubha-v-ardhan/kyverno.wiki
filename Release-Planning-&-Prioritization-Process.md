@@ -1,4 +1,6 @@
+## Releases
 
+Releases are comprised of issues which are organized into milestones, one milestone equals one release. In order to ensure that Kyverno evolves in a way which is addressing the most valuable or pressing concerns of its user base, there must be some system of organization to determine which of those issues will make the release and which won't. With hundreds of issues which exist and more being created all the time, some process must be established which sets a priority order to those issues.
 
 ## Process
 
