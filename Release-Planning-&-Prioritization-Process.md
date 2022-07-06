@@ -6,7 +6,7 @@ Releases are comprised of issues which are organized into milestones, one milest
 
 1. Kanbans are used for initial organization of both features and fixes (issues) into a release milestone. The issues accepted into the bucket are labeled with a milestone.
 1. A Contributor's meeting is set aside as a release planning meeting in which the following actions take place:
-    * Issues are accepted or rejected from the milestone.
+    * Issues are accepted into or rejected from the milestone.
     * A label is assigned to each issue after weighing its priority and severity. Each issue may have only one label of either `release-critical`, `release-high`, `release-medium`, or `release-low`.
     * Critical issues are the highest priority and MUST NOT be bumped to another release milestone.
     * High issues are the second highest priority and SHOULD NOT be bumped to another release milestone.
