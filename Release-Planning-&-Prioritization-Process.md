@@ -2,7 +2,13 @@
 
 ## Process
 
-1. Kanbans are used for initial organization of both features and fixes (issues) into a release "bucket". Those issues accepted into the bucket are labeled with a milestone.
+1. Kanbans are used for initial organization of both features and fixes (issues) into a release milestone. The issues accepted into the bucket are labeled with a milestone.
 1. A Contributor's meeting is set aside as a release planning meeting in which the following actions take place:
-    * Issues are accepted or rejected from the bucket.
-    * A label is assigned to each issue after weighing its priority and severity. Each issue may have one label of either `release-critical`, `release-high`, `release-medium`, or `release-low`.
+    * Issues are accepted or rejected from the milestone.
+    * A label is assigned to each issue after weighing its priority and severity. Each issue may have only one label of either `release-critical`, `release-high`, `release-medium`, or `release-low`.
+    * Critical issues are the highest priority and MUST NOT be bumped to another release milestone.
+    * High issues are the second highest priority and SHOULD NOT be bumped to another release milestone.
+    * Medium issues are the third highest priority and MAY be bumped to another release milestone.
+    * Low issues are the fourth highest priority and MAY be bumped to another release milestone.
+1. Development proceeds according to the release labels with Critical issues being the first to be worked on and completed.
+1. When the freeze date for a release has been met, any remaining issues in that release milestone must be either bumped to the next release milestone or untagged for any release milestone thereby being removed from any/all milestones. If an issue is bumped, its priority must be increased unless it was low to begin with. For example, if an issue labeled `release-medium` is bumped to the next release milestone, it must be unlabled and relabled with `release-high`.
