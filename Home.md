@@ -18,3 +18,7 @@ We follow the [Fork & Pull workflow](https://reflectoring.io/github-fork-and-pul
 * [Generate a Release](https://github.com/kyverno/kyverno/wiki/Generate-a-Release)
 * [Running in Development Mode](https://github.com/kyverno/kyverno/wiki/Running-in-development-mode)
 * [Training](https://github.com/kyverno/kyverno/wiki/Training)
+
+## Release Information
+
+* [Release Planning & Prioritization](https://github.com/kyverno/kyverno/wiki/Release-Planning-&-Prioritization-Process)
